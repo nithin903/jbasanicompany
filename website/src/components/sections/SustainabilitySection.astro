@@ -51,13 +51,13 @@ const commitmentImageUrl = commitmentImage?.trim()
 <div class="flex flex-col-reverse">
 	<section
 		id="sustainability"
-		class="border-b border-neutral-200/90 bg-stone-50"
+		class="border-b border-[#e3e1dc] bg-[#f4f3f1]"
 	>
 		<div class="mx-auto max-w-[95%] px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
 
 			{
 				heroImageUrl && (
-					<div class="mt-8 aspect-21/9 min-h-[140px] w-full overflow-hidden rounded-lg border border-neutral-200/90 bg-neutral-100 shadow-sm sm:min-h-[180px] lg:mt-10">
+					<div class="mt-8 aspect-21/9 min-h-[140px] w-full overflow-hidden border border-[#e3e1dc] bg-[#e8e6e1] sm:min-h-[180px] lg:mt-10">
 						<img
 							src={heroImageUrl}
 							alt={heroImageAlt ?? ''}
@@ -77,7 +77,7 @@ const commitmentImageUrl = commitmentImage?.trim()
 			<div class="mt-6 grid gap-5 sm:gap-6 md:grid-cols-3 lg:mt-8">
 				{
 					initiatives.map((item) => (
-						<article class="flex flex-col rounded-lg border border-neutral-200/90 bg-stone-50 shadow-none transition hover:border-neutral-300">
+						<article class="flex flex-col border border-[#e3e1dc] bg-[#fafaf8] transition hover:border-[#b7b2aa]">
 							<div class="flex flex-1 flex-col p-5">
 								<h3 class="font-display text-lg font-medium text-neutral-900">
 									{item.title}
@@ -93,7 +93,7 @@ const commitmentImageUrl = commitmentImage?.trim()
 			</div>
 
 			{/* COMMITMENT SECTION */}
-			<div class="mt-10 overflow-hidden rounded-lg border border-neutral-200/90 shadow-sm lg:mt-12">
+			<div class="mt-10 overflow-hidden border border-[#16181b] lg:mt-12">
 				<div class="relative min-h-[min(22rem,78vw)] overflow-hidden bg-neutral-900 sm:min-h-[26rem] lg:min-h-[30rem]">
 
 					<div
@@ -142,7 +142,7 @@ const commitmentImageUrl = commitmentImage?.trim()
 			<ul class="mt-8 grid gap-2 sm:grid-cols-3 sm:gap-3 lg:mt-10">
 				{
 					metrics.map((m) => (
-						<li class="rounded-lg border border-neutral-200/90 bg-white px-3 py-3.5 text-center shadow-sm sm:py-4">
+						<li class="border border-[#e3e1dc] bg-[#fafaf8] px-3 py-4 text-center">
 							<p class="text-lg font-semibold tabular-nums text-neutral-900 sm:text-xl">
 								{m.value}
 							</p>
@@ -160,7 +160,7 @@ const commitmentImageUrl = commitmentImage?.trim()
 	{/* ESG FRAMEWORK */}
 	<section
 		id="esg-framework"
-		class="relative overflow-hidden border-b border-neutral-200/90 bg-stone-50"
+		class="relative overflow-hidden border-b border-[#16181b] bg-[#16181b]"
 	>
 		<div
 			class="pointer-events-none absolute inset-0 opacity-[0.05]"
@@ -173,24 +173,24 @@ const commitmentImageUrl = commitmentImage?.trim()
 			<div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
 
 				<div>
-					<p class="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
+					<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#b7b2aa]">
 						ESG Framework
 					</p>
 
-					<h2 class="mt-3 max-w-2xl font-display text-[clamp(2rem,4.2vw,3.4rem)] font-light leading-[1.08] tracking-tight text-neutral-900">
+					<h2 class="mt-3 max-w-2xl font-display text-[clamp(2rem,4.2vw,3.4rem)] font-medium leading-[1.05] tracking-tight text-[#f3f2f0]">
 						Sustainability is our
-						<em class="font-display italic text-neutral-700">
+						<em class="font-display italic text-[#b7b2aa]">
 							core thesis
 						</em>
 					</h2>
 
-					<p class="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-base">
+					<p class="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
 						We embed ESG principles into sourcing, diligence,
 						ownership, and exit planning.
 					</p>
 				</div>
 
-				<blockquote class="border-l border-neutral-300 pl-5 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] italic leading-snug text-neutral-700">
+				<blockquote class="border-l border-[#b7b2aa] pl-5 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] italic leading-snug text-[#f3f2f0]/85">
 					“Disciplined sustainability practices are not an overlay —
 					they are a driver of stronger outcomes.”
 				</blockquote>

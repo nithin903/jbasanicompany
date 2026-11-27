@@ -11,44 +11,46 @@ interface Pillar {
 	ctaHref?: string;
 }
 
+interface Venture {
+	title: string;
+	tagline: string;
+	body: string;
+	image: string;
+	imageAlt: string;
+	href?: string;
+}
+
 interface Props {
 	heroHeadline: string;
 	heroSubline: string;
 	heroImage: string;
 	heroImageAlt: string;
 	pillars: Pillar[];
+	ventures?: Venture[];
 	closingHeadline: string;
 	closingBody: string;
 }
 
-const { heroHeadline, heroSubline, heroImage, heroImageAlt, pillars, closingHeadline, closingBody } = Astro.props;
+const { heroHeadline, heroSubline, pillars, closingHeadline, closingBody } = Astro.props;
 
-const heroSrc = withBase(heroImage.trim());
 const pillarsTrimmed = pillars.map((p) => ({ ...p, image: withBase(p.image.trim()) }));
 ---
 
-<section id="real-assets-hero" class="relative overflow-hidden border-b border-neutral-200/90 bg-neutral-900">
-	<div class="absolute inset-0 bg-neutral-800" aria-hidden="true" />
-	<img
-		src={heroSrc}
-		alt={heroImageAlt}
-		class="absolute inset-0 z-[1] h-full w-full object-cover object-center"
-		loading="eager"
-		decoding="async"
-		fetchpriority="high"
-		referrerpolicy="no-referrer"
-	/>
-	<div
-		class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/85 via-black/55 to-black/35 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/50 sm:to-black/20"
-		aria-hidden="true"
-	/>
-	<div class="relative z-10 mx-auto max-w-[95%] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-		<div data-reveal class="max-w-3xl">
-			<p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">Real Assets</p>
-			<h1 class="mt-3 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-white text-balance">
-				{heroHeadline}
+<div id="real-assets-stack">
+<section id="real-assets-hero" class="stack-panel relative sticky top-20 z-1 flex min-h-[75svh] items-center overflow-hidden border-b border-[#101D35] bg-[#101D35] shadow-[0_-18px_40px_rgba(16,29,53,0.06)]">
+	<div class="relative z-10 mx-auto max-w-[95%] px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+		<div class="max-w-3xl">
+			<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#b7b2aa]">Real Assets</p>
+			<h1 class="ra-build mt-4 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-[1.02] tracking-tight text-[#f4f3f1] text-balance">
+				{
+					heroHeadline.split('').map((char, i) => (
+						<span class="letter-drop" style={`--d: ${i * 45}ms`}>
+							{char === ' ' ? '\u00A0' : char}
+						</span>
+					))
+				}
 			</h1>
-			<p class="mt-5 max-w-2xl text-base leading-relaxed text-white/88 sm:text-lg">{heroSubline}</p>
+			<p class="mt-5 max-w-2xl text-base leading-relaxed text-[#b7b2aa] sm:text-lg">{heroSubline}</p>
 		</div>
 	</div>
 </section>
@@ -57,43 +59,52 @@ const pillarsTrimmed = pillars.map((p) => ({ ...p, image: withBase(p.image.trim(
 	pillarsTrimmed.map((pillar, i) => {
 		const imageFirst = i % 2 === 0;
 		return (
-			<section class="scroll-mt-20 border-b border-neutral-200/90 bg-white" aria-labelledby={`ra-pillar-${i}`}>
+			<section
+				class="stack-panel sticky top-20 flex min-h-[75svh] scroll-mt-20 overflow-hidden border-b border-[#e3e1dc] bg-[#f4f3f1] shadow-[0_-18px_40px_rgba(16,29,53,0.06)]"
+				style={`z-index: ${i + 2}`}
+				aria-labelledby={`ra-pillar-${i}`}
+			>
 				<div
 					data-reveal
-					class="mx-auto grid max-w-[95%] lg:grid-cols-2 lg:items-stretch"
+					class="reveal-wipe mx-auto grid min-h-[75svh] w-full max-w-[95%] items-center lg:grid-cols-2"
 				>
 					<div
 						class:list={[
-							'relative min-h-[min(18rem,52vw)] bg-neutral-900 lg:min-h-[22rem]',
-							/* Mobile: headline before image. Desktop even: image | text; odd: text | image */
+							'ra-slot flex items-center justify-center bg-[#f4f3f1] px-8 py-8 lg:px-12 lg:py-10',
 							imageFirst ? 'order-2 lg:order-1' : 'order-2',
 						]}
-						data-reveal-child
-						style="--reveal-delay: 0ms"
 					>
-						<div class="absolute inset-0 bg-neutral-800" aria-hidden="true" />
-						<img
-							src={pillar.image}
-							alt={pillar.imageAlt}
-							class="absolute inset-0 z-[1] h-full w-full object-cover"
-							loading="lazy"
-							decoding="async"
-							referrerpolicy="no-referrer"
-						/>
-						<div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/25 to-transparent lg:bg-gradient-to-r lg:from-black/20 lg:to-transparent" aria-hidden="true" />
+					<div class="ra-drop">
+						{
+							pillar.image.includes('/logos/') ? (
+								<div class="flex h-44 w-44 items-center justify-center bg-white sm:h-52 sm:w-52">
+									<img
+										src={pillar.image}
+										alt={pillar.imageAlt}
+										class="h-28 w-28 object-contain sm:h-36 sm:w-36"
+									/>
+								</div>
+							) : (
+								<img
+									src={pillar.image}
+									alt={pillar.imageAlt}
+									class="h-full w-full object-cover"
+								/>
+							)
+						}
+					</div>
 					</div>
 					<div
 						class:list={[
-							'flex flex-col justify-center px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16',
+							'ra-slot flex flex-col justify-center px-5 py-8 sm:px-8 lg:px-12 lg:py-10',
 							imageFirst ? 'order-1 lg:order-2' : 'order-1',
 						]}
-						data-reveal-child
-						style="--reveal-delay: 90ms"
 					>
-						<h2 id={`ra-pillar-${i}`} class="font-display text-2xl font-medium tracking-tight text-neutral-900 sm:text-3xl">
+					<div class="ra-drop">
+						<h2 id={`ra-pillar-${i}`} class="font-display text-3xl font-medium tracking-tight text-[#16181b] sm:text-4xl">
 							{pillar.title}
 						</h2>
-						<p class="mt-2 text-sm font-medium tracking-wide text-neutral-500 sm:text-base">{pillar.tagline}</p>
+						<p class="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5c5854] sm:text-xs">{pillar.tagline}</p>
 						<p class="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-base">{pillar.body}</p>
 						{
 							pillar.ctaLabel && pillar.ctaHref ? (
@@ -106,17 +117,113 @@ const pillarsTrimmed = pillars.map((p) => ({ ...p, image: withBase(p.image.trim(
 							) : null
 						}
 					</div>
+					</div>
 				</div>
 			</section>
 		);
 	})
 }
+</div>
 
-<section class="border-b border-neutral-200/90 bg-stone-50">
+<section class="border-b border-[#e3e1dc] bg-[#16181b]">
 	<div class="mx-auto max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-16 lg:px-12 lg:py-20" data-reveal>
-		<h2 class="font-display text-2xl font-medium tracking-tight text-neutral-900 sm:text-3xl">
+		<h2 class="font-display text-3xl font-medium tracking-tight text-[#f3f2f0] sm:text-4xl">
 			{closingHeadline}
 		</h2>
-		<p class="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-base">{closingBody}</p>
+		<p class="mt-5 text-sm leading-relaxed text-white/70 sm:text-base">{closingBody}</p>
 	</div>
 </section>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.ra-drop {
+			opacity: 0;
+			transform: translate3d(0, -8rem, 0);
+		}
+	}
+
+	.ra-build .letter-drop {
+		display: inline-block;
+		opacity: 0;
+		transform: translateY(-0.7em);
+	}
+
+	.ra-build.is-built .letter-drop {
+		animation: ra-letter-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation-delay: var(--d, 0ms);
+	}
+
+	@keyframes ra-letter-drop {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ra-drop,
+		.ra-build .letter-drop {
+			opacity: 1;
+			transform: none;
+			animation: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		function playHeadline() {
+			document.querySelectorAll('.ra-build').forEach((el) => el.classList.add('is-built'));
+		}
+
+		function bindDrops() {
+			const root = document.getElementById('real-assets-stack');
+			if (!root || root.dataset.dropBound === '1') {
+				playHeadline();
+				return;
+			}
+			root.dataset.dropBound = '1';
+			playHeadline();
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+			const sections = [...root.querySelectorAll('.stack-panel')];
+			let ticking = false;
+
+			const clamp = (value) => Math.min(1, Math.max(0, value));
+			const smooth = (t) => t * t * (3 - 2 * t);
+
+			const update = () => {
+				ticking = false;
+				const vh = window.innerHeight || 1;
+				const start = vh * 0.9;
+				const end = vh * 0.38;
+
+				for (const section of sections) {
+					const slots = section.querySelectorAll('.ra-slot');
+					slots.forEach((slot, index) => {
+						const drop = slot.querySelector('.ra-drop');
+						if (!drop) return;
+						const top = slot.getBoundingClientRect().top;
+						const raw = (start - index * 110 - top) / (start - end);
+						const p = smooth(clamp(raw));
+						drop.style.opacity = p.toFixed(3);
+						drop.style.transform = `translate3d(0, ${((1 - p) * -150).toFixed(1)}px, 0)`;
+					});
+				}
+			};
+
+			const onScroll = () => {
+				if (ticking) return;
+				ticking = true;
+				requestAnimationFrame(update);
+			};
+
+			update();
+			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('resize', onScroll);
+		}
+
+		bindDrops();
+		document.addEventListener('astro:page-load', bindDrops);
+	})();
+</script>

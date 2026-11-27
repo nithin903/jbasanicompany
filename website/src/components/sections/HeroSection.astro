@@ -12,6 +12,8 @@ interface Props {
 	/** Shown full-bleed when set and no background video. */
 	backgroundImage?: string;
 	backgroundImageAlt?: string;
+	/** Small plates along the bottom of the hero, Adani-style film rail. */
+	chapters?: { name: string; image?: string }[];
 }
 
 const { title, description, ctaLabel, ctaHref, videoWebm, videoMp4, videoPoster, backgroundImage, backgroundImageAlt } =
@@ -25,135 +27,152 @@ const videoWebmUrl = videoWebm?.trim() ? withBase(videoWebm.trim()) : undefined;
 const videoMp4Url = videoMp4?.trim() ? withBase(videoMp4.trim()) : undefined;
 const bgImageUrl = bgImage ? withBase(bgImage) : '';
 const ctaHrefResolved = withBase(ctaHref);
+const brandName = 'J Basani & Company';
 
 ---
 
 <section
+	id="brand-mark"
+	class="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden bg-[#101D35] px-6 lg:min-h-[calc(100svh-4.25rem)]"
+	aria-label="J Basani & Company"
+>
+	<p class="relative z-10 flex max-w-5xl -translate-y-10 flex-wrap justify-center font-display text-[clamp(3.5rem,8.5vw,7.5rem)] font-medium leading-[0.92] tracking-tight text-[#f4f3f1]">
+		{
+			brandName.split('').map((char, i) => (
+				<span class="letter-drop" style={`--d: ${i * 55}ms`}>
+					{char === ' ' ? '\u00A0' : char}
+				</span>
+			))
+		}
+	</p>
+</section>
+
+<section
 	id="hero"
-	class:list={[
-		'relative overflow-hidden border-b border-neutral-200/90',
-		hasVideo
-			? 'min-h-[min(32rem,85vh)] sm:min-h-[min(36rem,88vh)]'
-			: hasBgImage
-				? 'min-h-[min(26rem,78vh)] sm:min-h-[min(30rem,82vh)]'
-				: 'bg-stone-50',
-	]}
+	class="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden bg-white px-6 lg:min-h-[calc(100svh-4.25rem)]"
 >
 	{
 		hasVideo ? (
 			<>
 				<div
-					class="hero-video-fallback absolute inset-0 bg-linear-to-br from-slate-950 via-slate-900 to-blue-950"
+					class="hero-video-fallback absolute inset-0 bg-[#16181b]"
 					aria-hidden="true"
 				/>
-				<video
-					class="hero-video-bg hero-media-in hero-scroll-media absolute inset-0 h-full w-full object-cover"
-					autoplay
-					muted
-					loop
-					playsinline
-					disablepictureinpicture
-					preload="metadata"
-					poster={posterUrl}
-					aria-hidden="true"
-				>
-					{videoWebmUrl ? <source src={videoWebmUrl} type="video/webm" /> : null}
-					{videoMp4Url ? <source src={videoMp4Url} type="video/mp4" /> : null}
-				</video>
+				<div class="hero-scroll-media absolute inset-0 overflow-hidden">
+					<video
+						class="hero-video-bg hero-kenburns h-full w-full object-cover"
+						autoplay
+						muted
+						loop
+						playsinline
+						disablepictureinpicture
+						preload="metadata"
+						poster={posterUrl}
+						aria-hidden="true"
+					>
+						{videoWebmUrl ? <source src={videoWebmUrl} type="video/webm" /> : null}
+						{videoMp4Url ? <source src={videoMp4Url} type="video/mp4" /> : null}
+					</video>
+				</div>
 				<div
-					class="pointer-events-none absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/25 sm:from-black/75 sm:via-black/40 sm:to-transparent"
+					class="pointer-events-none absolute inset-0 bg-linear-to-r from-[#16181b]/92 via-[#16181b]/62 to-[#16181b]/25"
 					aria-hidden="true"
 				/>
 			</>
 		) : hasBgImage ? (
 			<>
 				<div class="absolute inset-0 bg-stone-100" aria-hidden="true" />
-				<img
-					src={bgImageUrl}
-					alt={backgroundImageAlt ?? ''}
-					class="hero-media-in hero-scroll-media absolute inset-0 z-1 h-full w-full object-cover object-[20%_50%] sm:object-center"
-					loading="eager"
-					decoding="async"
-					fetchpriority="high"
-				/>
+				<div class="hero-scroll-media absolute inset-0 z-1 overflow-hidden">
+					<img
+						src={bgImageUrl}
+						alt={backgroundImageAlt ?? ''}
+						class="hero-kenburns h-full w-full object-cover object-[20%_50%] sm:object-center"
+						loading="eager"
+						decoding="async"
+						fetchpriority="high"
+					/>
+				</div>
 			</>
 		) : null
 	}
 
-	<div
-		class:list={[
-			'relative z-10 mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20',
-			(hasVideo || hasBgImage) && 'lg:py-24',
-		]}
-	>
-		<div class="hero-editorial-in hero-scroll-content max-w-3xl font-hero">
-			<h1
-				class:list={[
-					'hero-title-in',
-					'text-[clamp(2.1rem,4.2vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.02em]',
-					hasVideo ? 'text-white' : 'text-neutral-900',
-				]}
-			>
-				{title}
-			</h1>
-			<p
-				class:list={[
-					'hero-copy-in',
-					'mt-5 max-w-xl text-base font-normal leading-relaxed sm:text-lg',
-					hasVideo ? 'text-white/85' : 'text-neutral-600',
-				]}
-			>
-				{description}
-			</p>
-			<a
-				href={ctaHrefResolved}
-				class:list={[
-					'hero-cta-in',
-					'group mt-8 inline-flex items-center gap-1 border-b pb-0.5 text-sm font-semibold tracking-wide transition',
-					hasVideo
-						? 'border-white text-white hover:border-white/60 hover:text-white/85'
-						: 'border-neutral-900 text-neutral-900 hover:border-neutral-500 hover:text-neutral-600',
-				]}
-			>
-				{ctaLabel}
-				<span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-					→
-				</span>
-			</a>
-		</div>
+	<div class="hero-scroll-content mx-auto max-w-5xl text-center">
+		<h1 class="flex flex-wrap justify-center font-display text-[clamp(2.8rem,6.4vw,5.5rem)] font-medium leading-[1.05] tracking-tight text-[#101D35]">
+			{
+				title.split('').map((char, i) => (
+					<span class="letter-drop" style={`--d: ${i * 42}ms`}>
+						{char === ' ' ? '\u00A0' : char}
+					</span>
+				))
+			}
+		</h1>
+		<p class="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-[#657184] sm:text-lg">
+			{description}
+		</p>
+		<a
+			href={ctaHrefResolved}
+			class="group mt-8 inline-flex items-center gap-2 border-b border-[#101D35] pb-1 text-[12px] font-medium uppercase tracking-[0.18em] text-[#101D35] transition hover:border-[#C5A46D] hover:text-[#C5A46D]"
+		>
+			{ctaLabel}
+			<span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+		</a>
 	</div>
 </section>
 
 <script is:inline>
 	(() => {
+		function runBrandIntro() {
+			const mark = document.getElementById('brand-mark');
+			if (!mark) return;
+			mark.classList.remove('brand-animate-ready');
+			void mark.offsetWidth;
+			requestAnimationFrame(() => {
+				mark.classList.add('brand-animate-ready');
+			});
+		}
+
 		function runHeroIntro() {
 			const hero = document.getElementById('hero');
-			if (!hero) return;
-			hero.classList.remove('hero-animate-ready');
-			void hero.offsetWidth;
-			requestAnimationFrame(() => {
-				hero.classList.add('hero-animate-ready');
-			});
+			if (!hero || hero.dataset.introBound === '1') return;
+			hero.dataset.introBound = '1';
+			const start = () => hero.classList.add('hero-animate-ready');
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				start();
+				return;
+			}
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((entry) => entry.isIntersecting)) {
+						start();
+						observer.disconnect();
+					}
+				},
+				{ threshold: 0.35 },
+			);
+			observer.observe(hero);
 		}
 
 		function bindHeroScrollMotion() {
 			const hero = document.getElementById('hero');
-			if (!hero) return;
+			if (!hero || hero.dataset.scrollBound === '1') return;
+			hero.dataset.scrollBound = '1';
 			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-			const media = hero.querySelector<HTMLElement>('.hero-scroll-media');
-			const content = hero.querySelector<HTMLElement>('.hero-scroll-content');
-			if (!media || !content) return;
-
+			const brand = document.getElementById('brand-mark');
+			const media = hero.querySelector('.hero-scroll-media');
+			const content = hero.querySelector('.hero-scroll-content');
 			let ticking = false;
 
 			const update = () => {
 				const rect = hero.getBoundingClientRect();
 				const viewport = window.innerHeight || 1;
-				const progress = Math.min(Math.max((0 - rect.top) / (viewport * 1.1), 0), 1);
-				media.style.transform = `translate3d(0, ${Math.round(progress * -44)}px, 0)`;
-				content.style.transform = `translate3d(0, ${Math.round(progress * -18)}px, 0)`;
-				content.style.opacity = String(1 - progress * 0.28);
+				if (brand) brand.style.backgroundColor = '#101D35';
+				hero.style.backgroundColor = '#ffffff';
+				if (media && content) {
+					const progress = Math.min(Math.max((0 - rect.top) / (viewport * 1.1), 0), 1);
+					media.style.transform = `translate3d(0, ${Math.round(progress * -44)}px, 0)`;
+					content.style.transform = `translate3d(0, ${Math.round(progress * -18)}px, 0)`;
+				}
 				ticking = false;
 			};
 
@@ -173,21 +192,48 @@ const ctaHrefResolved = withBase(ctaHref);
 		}
 
 		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', runBrandIntro, { once: true });
 			document.addEventListener('DOMContentLoaded', runHeroIntro, { once: true });
 		} else {
+			runBrandIntro();
 			runHeroIntro();
 		}
 		bindHeroScrollMotion();
 
+		document.addEventListener('astro:page-load', runBrandIntro);
 		document.addEventListener('astro:page-load', runHeroIntro);
 		document.addEventListener('astro:page-load', bindHeroScrollMotion);
 	})();
 </script>
 
 <style is:global>
+	.letter-drop {
+		display: inline-block;
+		opacity: 0;
+		transform: translateY(-0.65em);
+	}
+
+	.brand-animate-ready .letter-drop,
+	.hero-animate-ready .letter-drop {
+		animation: letter-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation-delay: var(--d, 0ms);
+	}
+
+	@keyframes letter-drop {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.hero-video-bg {
 			display: none;
+		}
+
+		.letter-drop {
+			opacity: 1;
+			transform: none;
 		}
 	}
 </style>

@@ -299,6 +299,18 @@ const site = defineCollection({
 					ctaHref: z.string().optional(),
 				}),
 			),
+			ventures: z
+				.array(
+					z.object({
+						title: z.string(),
+						tagline: z.string(),
+						body: z.string(),
+						image: z.string(),
+						imageAlt: z.string(),
+						href: z.string().optional(),
+					}),
+				)
+				.optional(),
 			closingHeadline: z.string(),
 			closingBody: z.string(),
 		}),

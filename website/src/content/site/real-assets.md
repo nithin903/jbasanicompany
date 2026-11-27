@@ -13,48 +13,32 @@ heroSubline: >-
 heroImage: /images/real-assets-hero-bg.png
 heroImageAlt: Abstract fiber optic light trails on a deep blue digital background
 pillars:
-  - title: Education
-    tagline: Outcomes over optics. Scale with integrity.
+  - title: Acharya Uzbekistan
+    tagline: Acharya University
     body: >-
-      We back education platforms and operators where learner outcomes, retention, and unit economics
-      align. Capital supports product, compliance, and go-to-market discipline—without trading quality
-      for growth.
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=82"
-    imageAlt: Students collaborating at a modern campus table
-  - title: Digital Infrastructure
-    tagline: Data centres built to a specification, then run from ready for service.
+      Acharya University’s Uzbekistan campus is the group’s expansion into international education,
+      bringing its academic foundation to Central Asia.
+    image: /logos/acharya-university-uzbekistan.png
+    imageAlt: Acharya University Uzbekistan
+    ctaLabel: Visit site
+    ctaHref: https://www.acharya.ac.uz/
+  - title: Psionics
+    tagline: Data centers and digital capacity
     body: >-
-      Real assets here are the halls themselves: site, power, permits, design, and construction for
-      campuses that can scale toward 100 MW. Customers set IT load, rack density, cooling mix, and
-      availability; each phase uses a repeatable design for power, cooling, and data halls, in its
-      own project company. First campus is in development, with further campuses planned across the
-      Middle East and Central Asia. Revenue is structured around multi-year take-or-pay agreements,
-      with capital committed one phase at a time.
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=82"
-    imageAlt: Server room with blue-lit racks in a dark data hall
-  - title: Artificial Intelligence
-    tagline: Dedicated GPU capacity for training and inference.
+      Psionics builds data center infrastructure and digital capacity for AI and cloud workloads,
+      so companies can run large-scale computing.
+    image: /logos/Psionics1.svg
+    imageAlt: Psionics
+    ctaLabel: Visit site
+    ctaHref: https://psionics.co
+  - title: Tentworks
+    tagline: Games
     body: >-
-      We develop and operate AI capacity—not a generic cloud overlay. Customers reserve dedicated
-      high-density compute for a fixed or multi-year term: racks, clusters, or a campus built to
-      their specification. Hardware, dense power delivery, network, and operation sit with one
-      counterparty. Capacity is commissioned, put into service, then added in measured tranches as
-      utilisation, power, and hardware lead times allow—built for sovereigns, hyperscalers, AI labs,
-      and large enterprises that need dedicated infrastructure without assembling a separate developer,
-      integrator, and operator.
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=82"
-    imageAlt: Abstract visualization of neural networks and light trails
-  - title: Technology
-    tagline: Liquid cooling, GPU clusters, and one operations team, 24/7.
-    body: >-
-      The technology layer is what keeps the hall live: liquid-cooled GPU hardware, dense power
-      topology, latency-aware network fabrics, and controls from BMS and EPMS through DCIM. Direct
-      liquid cooling and air cooling are fixed in the basis of design before procurement. On-site
-      staff cover power, coolant loops, compute hardware, network, and security around the clock—one
-      operations team from commissioning through incident response, so the asset is run, not merely
-      owned.
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=82"
-    imageAlt: Circuit board macro with cool blue lighting
+      Tentworks Interactive is a global game studio focused on tycoon and strategy experiences.
+    image: /logos/tentworks1.png
+    imageAlt: Tentworks Interactive
+    ctaLabel: Visit site
+    ctaHref: https://tentworks.io/
 closingHeadline: Built to a specification. Operated without a gap.
 closingBody: >-
   Digital real assets compound when power, cooling, compute, and people are under one operating

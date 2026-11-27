@@ -10,9 +10,10 @@ if (!entry) {
 const d = entry.data;
 ---
 <BaseLayout title={d.seo.title} description={d.seo.description}>
-	<main class="border-b border-neutral-200/90 bg-white">
+	<main class="border-b border-[#e3e1dc] bg-[#f4f3f1]">
 		<div class="mx-auto max-w-[95%] px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
-			<h1 class="font-display text-2xl font-medium text-neutral-900 sm:text-3xl lg:text-4xl">{d.headline}</h1>
+			<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#5c5854]">Careers</p>
+			<h1 class="mt-3 font-display text-3xl font-medium text-[#16181b] sm:text-4xl lg:text-5xl">{d.headline}</h1>
 			<p class="mt-3 max-w-2xl text-sm text-neutral-600 sm:text-base">{d.subhead}</p>
 
 			<div class="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-12">
@@ -22,7 +23,7 @@ const d = entry.data;
 					<ul class="mt-8 space-y-3 text-sm text-neutral-700 sm:text-base">
 						{d.benefits.map((b) => (
 							<li class="flex gap-3 border-b border-neutral-200/90 pb-3 last:border-0">
-								<span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-900" aria-hidden="true" />
+								<span class="mt-2 h-1.5 w-1.5 shrink-0 bg-[#b7b2aa]" aria-hidden="true" />
 								<span>{b}</span>
 							</li>
 						))}
@@ -38,7 +39,7 @@ const d = entry.data;
 							decoding="async"
 						/>
 					</div>
-					<blockquote class="mt-6 border-l-2 border-neutral-900 pl-4">
+					<blockquote class="mt-6 border-l-2 border-[#b7b2aa] pl-4 font-display">
 						<p class="text-sm italic leading-relaxed text-neutral-700 sm:text-base">{d.testimonialQuote}</p>
 						<footer class="mt-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
 							— {d.testimonialAttribution}
@@ -66,7 +67,7 @@ const d = entry.data;
 									</div>
 									<a
 										href={withBase(job.applyHref ?? '#')}
-										class="inline-flex shrink-0 items-center justify-center border border-neutral-900 bg-neutral-900 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-neutral-800"
+										class="inline-flex shrink-0 items-center justify-center border border-[#16181b] bg-[#16181b] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#f3f2f0] transition hover:bg-[#2c3036]"
 									>
 										{job.applyLabel ?? 'Apply Now'}
 									</a>
@@ -82,7 +83,7 @@ const d = entry.data;
 				<p class="mx-auto mt-3 max-w-xl text-sm text-neutral-600 sm:text-base">{d.generalBody}</p>
 				<a
 					href={withBase(d.generalButtonHref)}
-					class="mt-6 inline-flex items-center justify-center border border-neutral-900 bg-white px-6 py-3 text-sm font-semibold uppercase tracking-wider text-neutral-900 transition hover:bg-neutral-50"
+					class="mt-6 inline-flex items-center justify-center border border-[#b7b2aa] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#16181b] transition hover:bg-[#b7b2aa]"
 				>
 					{d.generalButtonLabel}
 				</a>

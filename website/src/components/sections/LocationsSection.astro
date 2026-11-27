@@ -14,57 +14,177 @@ interface Props {
 }
 
 const { title, intro, locations } = Astro.props;
+const words = title.trim().split(/\s+/);
+const headlineLead = words[0] ?? title;
+const headlineRest = words.slice(1).join(' ');
 ---
 
-<section id="locations" class="scroll-mt-20 border-b border-neutral-200/90 bg-stone-50">
-	<div class="mx-auto max-w-[95%] px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
+<section id="locations" class="scroll-mt-20 border-b border-[#e3e1dc] bg-[#FBFBFB]">
+	<div class="mx-auto grid max-w-[95%] items-center gap-14 px-5 py-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
 		<div data-reveal>
 			<h2
-				class="font-display text-2xl font-medium tracking-tight text-neutral-900 sm:text-3xl"
+				class="font-display text-[clamp(3.25rem,6.2vw,5.6rem)] font-medium leading-[0.92] tracking-tight text-[#101D35]"
 				data-reveal-child
 				style="--reveal-delay: 0ms"
 			>
-				{title}
+				{headlineLead}
+				{headlineRest && <br />}
+				{headlineRest}
 			</h2>
 			{
 				intro && (
-					<p class="mt-3 max-w-2xl text-sm text-neutral-600 sm:text-base" data-reveal-child style="--reveal-delay: 70ms">
+					<p
+						class="mt-6 max-w-md text-base leading-relaxed text-[#657184] sm:text-lg"
+						data-reveal-child
+						style="--reveal-delay: 80ms"
+					>
 						{intro}
 					</p>
 				)
 			}
-			<div class="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-6 lg:mt-10 lg:grid-cols-4 lg:gap-8">
-			{
-				locations.map((loc, i) => (
-					<div
-						class="group flex flex-col"
-						data-reveal
-						style={`transition-delay: ${180 + i * 190}ms`}
-					>
+			<a
+				href={withBase('/contact')}
+				class="mt-10 inline-flex rounded-full border border-[#101D35] px-5 py-2.5 text-[0.95rem] text-[#101D35] transition-colors duration-300 hover:border-[#C5A46D] hover:text-[#C5A46D]"
+				data-reveal-child
+				style="--reveal-delay: 140ms"
+			>
+				Contact us
+			</a>
+		</div>
+
+		<div class="flex flex-col items-center text-center" data-office-stage>
+			<div class="group relative h-[clamp(240px,34vw,380px)] w-full max-w-[36rem] overflow-hidden">
+				{
+					locations.map((loc, i) => (
 						<div
-							class="relative aspect-3/2 w-full overflow-hidden rounded border border-neutral-200/90 bg-neutral-100 shadow-sm transition-[border-color,box-shadow] duration-300 group-hover:border-neutral-300 group-hover:shadow-md"
-							role="img"
-							aria-label={loc.imageAlt ?? `${loc.name} location`}
+							class:list={[
+								'absolute inset-0 grid place-items-center transition-opacity duration-700',
+								i === 0 ? 'z-10 opacity-100' : 'pointer-events-none opacity-0',
+							]}
+							data-office-slide
+							data-name={loc.name}
+							aria-hidden={i === 0 ? 'false' : 'true'}
 						>
-							{loc.image ? (
-								<img
-									src={withBase(loc.image)}
-									alt={loc.imageAlt ?? loc.name}
-									class="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.03]"
-									loading="lazy"
-									decoding="async"
-								/>
-							) : (
-								<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.9)_0%,transparent_55%),radial-gradient(ellipse_at_70%_80%,rgba(0,0,0,0.04)_0%,transparent_50%)]" />
-							)}
+							{
+								loc.image ? (
+									<img
+										src={withBase(loc.image)}
+										alt={loc.imageAlt ?? loc.name}
+										class="h-full w-full origin-center scale-150 object-contain object-center transition-transform duration-700 group-hover:scale-[1.66]"
+										loading={i === 0 ? 'eager' : 'lazy'}
+										decoding="async"
+									/>
+								) : (
+									<div
+										class="h-full w-full scale-150 bg-[radial-gradient(ellipse_at_50%_60%,rgba(16,29,53,0.08)_0%,transparent_60%)]"
+										role="img"
+										aria-label={loc.imageAlt ?? `${loc.name} location`}
+									/>
+								)
+							}
 						</div>
-						<p class="mt-3 font-display text-lg font-medium tracking-wide text-neutral-900 underline-offset-2 transition-colors duration-300 group-hover:text-neutral-700 sm:text-xl">
-							{loc.name}
-						</p>
-					</div>
-				))
-			}
+					))
+				}
+			</div>
+
+			<p class="mt-2 text-[11px] font-medium uppercase tracking-[0.28em] text-[#101D35]">Our offices</p>
+			<p
+				class="mt-3 min-h-[2.25rem] font-display text-[1.85rem] font-medium leading-none tracking-tight text-[#101D35] transition-opacity duration-300"
+				data-office-name
+				aria-live="polite"
+			>
+				{locations[0]?.name}
+			</p>
+			<div class="mt-4 flex items-center gap-2.5" role="tablist" aria-label="Offices">
+				{
+					locations.map((loc, i) => (
+						<button
+							type="button"
+							class:list={[
+								'h-1.5 w-1.5 rounded-full transition-colors duration-300',
+								i === 0 ? 'bg-[#101D35]' : 'bg-[#101D35]/30',
+							]}
+							data-office-dot={i}
+							role="tab"
+							aria-selected={i === 0 ? 'true' : 'false'}
+							aria-label={loc.name}
+						/>
+					))
+				}
 			</div>
 		</div>
 	</div>
 </section>
+
+<script is:inline>
+	(() => {
+		const bind = () => {
+			const root = document.getElementById('locations');
+			if (!root || root.dataset.officeBound === '1') return;
+			root.dataset.officeBound = '1';
+
+			const slides = Array.from(root.querySelectorAll('[data-office-slide]'));
+			const dots = Array.from(root.querySelectorAll('[data-office-dot]'));
+			const nameEl = root.querySelector('[data-office-name]');
+			if (!slides.length) return;
+
+			let index = 0;
+			let timer = 0;
+			let nameTimer = 0;
+			const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			const show = (next) => {
+				index = (next + slides.length) % slides.length;
+				slides.forEach((slide, i) => {
+					const on = i === index;
+					slide.classList.toggle('opacity-100', on);
+					slide.classList.toggle('z-10', on);
+					slide.classList.toggle('opacity-0', !on);
+					slide.classList.toggle('pointer-events-none', !on);
+					slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+				});
+				dots.forEach((dot, i) => {
+					const on = i === index;
+					dot.classList.toggle('bg-[#101D35]', on);
+					dot.classList.toggle('bg-[#101D35]/30', !on);
+					dot.setAttribute('aria-selected', on ? 'true' : 'false');
+				});
+				if (!nameEl) return;
+				const nextName = slides[index].getAttribute('data-name') || '';
+				if (reduced) {
+					nameEl.textContent = nextName;
+					return;
+				}
+				window.clearTimeout(nameTimer);
+				nameEl.style.opacity = '0';
+				nameTimer = window.setTimeout(() => {
+					nameEl.textContent = nextName;
+					nameEl.style.opacity = '1';
+				}, 180);
+			};
+
+			const stop = () => window.clearInterval(timer);
+			const start = () => {
+				stop();
+				if (reduced || slides.length < 2) return;
+				timer = window.setInterval(() => show(index + 1), 2000);
+			};
+
+			dots.forEach((dot, i) => {
+				dot.addEventListener('click', () => {
+					show(i);
+					start();
+				});
+			});
+
+			start();
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', bind, { once: true });
+		} else {
+			bind();
+		}
+		document.addEventListener('astro:page-load', bind);
+	})();
+</script>

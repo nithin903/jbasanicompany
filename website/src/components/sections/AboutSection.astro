@@ -23,11 +23,11 @@ const figureLabel = aboutImageAlt ?? 'About section image';
 const aboutImageUrl = aboutImage ? withBase(aboutImage) : '';
 ---
 
-<section id={sectionId} class="scroll-mt-20 border-b border-neutral-200/90 bg-white">
+<section id={sectionId} class="scroll-mt-20 border-b border-[#e3e1dc] bg-[#f4f3f1]">
 	<div class="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-9 lg:px-12 lg:py-10">
 		{
 			headingText ? (
-				<h2 class="max-w-full text-balance font-display text-2xl font-medium leading-tight tracking-tight text-neutral-900 sm:text-3xl">
+				<h2 class="max-w-full text-balance font-display text-3xl font-medium leading-tight tracking-tight text-[#16181b] sm:text-4xl lg:text-5xl">
 					{headingText}
 				</h2>
 			) : null
@@ -47,7 +47,7 @@ const aboutImageUrl = aboutImage ? withBase(aboutImage) : '';
 				{
 					aboutImageUrl ? (
 						<figure class="m-0 w-max max-w-xs sm:max-w-sm">
-							<div class="aspect-3/2 w-full max-w-xs overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-100 sm:max-w-sm sm:rounded-3xl">
+							<div class="aspect-3/2 w-full max-w-xs overflow-hidden border border-[#e3e1dc] bg-[#e8e6e1] sm:max-w-sm">
 								<img
 									src={aboutImageUrl}
 									alt={aboutImageAlt ?? ''}
@@ -60,7 +60,7 @@ const aboutImageUrl = aboutImage ? withBase(aboutImage) : '';
 						</figure>
 					) : (
 						<div
-							class="aspect-3/2 w-full max-w-xs overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-100 sm:max-w-sm sm:rounded-3xl"
+							class="aspect-3/2 w-full max-w-xs overflow-hidden border border-[#e3e1dc] bg-[#e8e6e1] sm:max-w-sm"
 							aria-hidden="true"
 						/>
 					)
