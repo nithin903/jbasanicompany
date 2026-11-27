@@ -14,8 +14,6 @@ aboutProfile:
     - Co-Founder & CEO, Psionics
     - Director of Acharya Group — large-scale projects in Africa and Asia
     - Creative Director — Tentworks Interactive
-    - Director, MAM Minerals — largest beneficiated iron ore mine in Malaysia
-    - Director, Acharya Group
 ---
 
 

@@ -75,11 +75,6 @@ groups:
         description: Data center infrastructure and digital capacity for AI and cloud workloads.
         href: https://psionics.co
 
-      - name: MAM Minerals
-        logo: /logos/mam-minerals.png
-        logoAlt: MAM Minerals
-        description: Largest beneficiated iron ore mine, Malaysia.
-      
       - name: Tentworks Interactive
         logo: /logos/tentworks1.png
         logoAlt: Tentworks Interactive

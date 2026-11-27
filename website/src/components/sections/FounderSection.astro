@@ -10,7 +10,13 @@ interface Props {
 }
 
 const { name, title, roles, image, imageAlt } = Astro.props;
-const items = roles.map((role) => role.trim()).filter(Boolean);
+const items = roles
+	.map((role) => role.trim())
+	.filter(Boolean)
+	.map((role) => {
+		const [lead, ...rest] = role.split(' — ');
+		return { lead: lead.trim(), detail: rest.join(' — ').trim() };
+	});
 const imageUrl = withBase(image);
 ---
 
@@ -44,8 +50,13 @@ const imageUrl = withBase(image);
 			<ul class="founder-meta founder-meta-late mt-8 border-t border-[#ddd9d2]">
 				{
 					items.map((role) => (
-						<li class="border-b border-[#ddd9d2] py-3.5 text-[0.98rem] leading-snug text-[#3f4a5c] sm:py-4 sm:text-base">
-							{role}
+						<li class="border-b border-[#ddd9d2] py-3.5 sm:py-4">
+							<p class="text-[0.98rem] leading-snug text-[#101D35] sm:text-base">{role.lead}</p>
+							{
+								role.detail ? (
+									<p class="mt-1 text-sm leading-snug text-[#657184]">{role.detail}</p>
+								) : null
+							}
 						</li>
 					))
 				}
