@@ -97,10 +97,10 @@ const brandName = 'J Basani & Company';
 	}
 
 	<div class="hero-scroll-content mx-auto max-w-5xl text-center">
-		<h1 class="flex flex-wrap justify-center font-display text-[clamp(2.8rem,6.4vw,5.5rem)] font-medium leading-[1.05] tracking-tight text-[#101D35]">
+		<h1 class="letter-rise-title flex flex-wrap justify-center font-display text-[clamp(2.8rem,6.4vw,5.5rem)] font-medium leading-[1.05] tracking-tight text-[#101D35]">
 			{
 				title.split('').map((char, i) => (
-					<span class="letter-drop" style={`--d: ${i * 42}ms`}>
+					<span class="letter-rise" style={`--d: ${i * 42}ms`}>
 						{char === ' ' ? '\u00A0' : char}
 					</span>
 				))
@@ -132,10 +132,10 @@ const brandName = 'J Basani & Company';
 		}
 
 		function runHeroIntro() {
-			const hero = document.getElementById('hero');
-			if (!hero || hero.dataset.introBound === '1') return;
-			hero.dataset.introBound = '1';
-			const start = () => hero.classList.add('hero-animate-ready');
+			const title = document.querySelector('#hero .letter-rise-title');
+			if (!title || title.dataset.riseBound === '1') return;
+			title.dataset.riseBound = '1';
+			const start = () => title.classList.add('is-risen');
 			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 				start();
 				return;
@@ -147,9 +147,9 @@ const brandName = 'J Basani & Company';
 						observer.disconnect();
 					}
 				},
-				{ threshold: 0.35 },
+				{ threshold: 0.4, rootMargin: '-12% 0px -20% 0px' },
 			);
-			observer.observe(hero);
+			observer.observe(title);
 		}
 
 		function bindHeroScrollMotion() {

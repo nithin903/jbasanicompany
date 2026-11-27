@@ -104,6 +104,97 @@ video {
 	}
 }
 
+/* Letters rise from below once .letter-rise-title (or .founder-copy) gets .is-risen */
+@media (prefers-reduced-motion: no-preference) {
+	.letter-rise {
+		display: inline-block;
+		opacity: 0;
+		transform: translateY(1.15em);
+	}
+
+	.is-risen .letter-rise {
+		animation: letter-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation-delay: var(--d, 0ms);
+	}
+
+	@keyframes letter-rise {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.founder-meta {
+		opacity: 0;
+		transform: translateY(1.15em);
+		transition:
+			opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+			transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.founder-copy.is-risen .founder-meta {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.founder-copy.is-risen .founder-meta-late {
+		transition-delay: 680ms;
+	}
+
+	.rise-follow {
+		opacity: 0;
+		transform: translateY(1.15em);
+		transition:
+			opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+			transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.is-risen .rise-follow {
+		opacity: 1;
+		transform: translateY(0);
+		transition-delay: 380ms;
+	}
+
+	.is-risen .rise-follow-late {
+		transition-delay: 720ms;
+	}
+
+	.presence-pop {
+		opacity: 0;
+		transform: translateY(2.6rem) scale(0.84);
+		transform-origin: left center;
+	}
+
+	.locations-copy.is-risen .presence-pop {
+		animation: presence-pop 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	@keyframes presence-pop {
+		0% {
+			opacity: 0;
+			transform: translateY(2.6rem) scale(0.84);
+		}
+		68% {
+			opacity: 1;
+			transform: translateY(-0.28rem) scale(1.045);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.letter-rise,
+	.founder-meta,
+	.rise-follow,
+	.presence-pop {
+		opacity: 1;
+		transform: none;
+	}
+}
+
 /* Hero: subtle motion on load (no opacity hide) */
 @media (prefers-reduced-motion: no-preference) {
 	@keyframes hero-editorial-shift {

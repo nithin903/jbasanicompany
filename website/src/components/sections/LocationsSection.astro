@@ -21,32 +21,22 @@ const headlineRest = words.slice(1).join(' ');
 
 <section id="locations" class="scroll-mt-20 border-b border-[#e3e1dc] bg-[#FBFBFB]">
 	<div class="mx-auto grid max-w-[95%] items-center gap-14 px-5 py-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-24">
-		<div data-reveal>
-			<h2
-				class="font-display text-[clamp(3.25rem,6.2vw,5.6rem)] font-medium leading-[0.92] tracking-tight text-[#101D35]"
-				data-reveal-child
-				style="--reveal-delay: 0ms"
-			>
+		<div class="locations-copy">
+			<h2 class="presence-pop font-display text-[clamp(3.25rem,6.2vw,5.6rem)] font-medium leading-[0.92] tracking-tight text-[#101D35]">
 				{headlineLead}
 				{headlineRest && <br />}
 				{headlineRest}
 			</h2>
 			{
 				intro && (
-					<p
-						class="mt-6 max-w-md text-base leading-relaxed text-[#657184] sm:text-lg"
-						data-reveal-child
-						style="--reveal-delay: 80ms"
-					>
+					<p class="rise-follow mt-6 max-w-md text-base leading-relaxed text-[#657184] sm:text-lg">
 						{intro}
 					</p>
 				)
 			}
 			<a
 				href={withBase('/contact')}
-				class="mt-10 inline-flex rounded-full border border-[#101D35] px-5 py-2.5 text-[0.95rem] text-[#101D35] transition-colors duration-300 hover:border-[#C5A46D] hover:text-[#C5A46D]"
-				data-reveal-child
-				style="--reveal-delay: 140ms"
+				class="rise-follow rise-follow-late mt-10 inline-flex rounded-full border border-[#101D35] px-5 py-2.5 text-[0.95rem] text-[#101D35] hover:border-[#C5A46D] hover:text-[#C5A46D]"
 			>
 				Contact us
 			</a>
@@ -180,11 +170,36 @@ const headlineRest = words.slice(1).join(' ');
 			start();
 		};
 
+		const bindRise = () => {
+			const copy = document.querySelector('#locations .locations-copy');
+			const title = copy?.querySelector('.presence-pop');
+			if (!copy || !title || copy.dataset.riseBound === '1') return;
+			copy.dataset.riseBound = '1';
+			const start = () => copy.classList.add('is-risen');
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				start();
+				return;
+			}
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((entry) => entry.isIntersecting)) {
+						start();
+						observer.disconnect();
+					}
+				},
+				{ threshold: 0.45, rootMargin: '-12% 0px -22% 0px' },
+			);
+			observer.observe(title);
+		};
+
 		if (document.readyState === 'loading') {
 			document.addEventListener('DOMContentLoaded', bind, { once: true });
+			document.addEventListener('DOMContentLoaded', bindRise, { once: true });
 		} else {
 			bind();
+			bindRise();
 		}
 		document.addEventListener('astro:page-load', bind);
+		document.addEventListener('astro:page-load', bindRise);
 	})();
 </script>
