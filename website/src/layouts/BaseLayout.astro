@@ -37,10 +37,33 @@ const metaDescription = description ?? title;
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<script is:inline>
+			(() => {
+				try {
+					const raw = localStorage.getItem('jbnc_a11y_v1');
+					if (!raw) return;
+					const s = JSON.parse(raw);
+					const html = document.documentElement;
+					if (s.theme && s.theme !== 'default') html.dataset.a11yTheme = s.theme;
+					if (s.size && s.size !== 'md') html.dataset.a11ySize = s.size;
+					if (s.font === 'readable') html.dataset.a11yFont = 'readable';
+					if (s.links === 'on') html.dataset.a11yLinks = 'on';
+					if (s.motion === 'reduce') html.dataset.a11yMotion = 'reduce';
+				} catch {}
+			})();
+		</script>
 	</head>
-	<body class="min-h-screen bg-[#f4f3f1] pt-16 font-sans text-[#1c1916] antialiased lg:pt-17">
+	<body class="min-h-screen bg-[#f4f3f1] pt-20 font-sans text-[#1c1916] antialiased">
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-[#C5A46D] focus:bg-[#101D35] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:uppercase focus:tracking-[0.16em] focus:text-[#f4f3f1]"
+		>
+			Skip to main content
+		</a>
 		<SiteHeader siteName={brand.siteNameDisplay} />
-		<slot />
+		<div id="main-content" class="contents" tabindex="-1">
+			<slot />
+		</div>
 		<SiteFooter
 			siteName={brand.footerSiteName ?? brand.siteNameDisplay}
 			tagline={brand.footerTagline}
@@ -62,7 +85,10 @@ const metaDescription = description ?? title;
 					revealObserver?.disconnect();
 					revealObserver = null;
 
-					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					if (
+						window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+						document.documentElement.dataset.a11yMotion === 'reduce'
+					) {
 						revealAll();
 						return;
 					}
@@ -95,6 +121,11 @@ const metaDescription = description ?? title;
 				}
 
 				document.addEventListener('astro:page-load', initScrollReveal);
+				window.addEventListener('jbnc:a11y-change', () => {
+					if (document.documentElement.dataset.a11yMotion === 'reduce') {
+						revealAll();
+					}
+				});
 
 				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

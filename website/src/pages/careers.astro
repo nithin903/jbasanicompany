@@ -50,32 +50,40 @@ const d = entry.data;
 
 			<section class="mt-14 lg:mt-16">
 				<h2 class="font-display text-2xl font-medium text-neutral-900">{d.positionsSectionTitle}</h2>
-				<ul class="mt-6 space-y-3">
-					{
-						d.positions.map((job) => (
-							<li>
-								<article class="flex flex-col gap-4 rounded border border-neutral-200/90 bg-stone-50/80 p-6 sm:flex-row sm:items-center sm:justify-between">
-									<div>
-										<h3 class="font-display text-lg font-medium text-neutral-900">{job.title}</h3>
-										<p class="mt-1 text-xs text-neutral-600">
-											<span class="font-medium text-neutral-800">{job.department}</span>
-											<span class="mx-2 text-neutral-300" aria-hidden="true">|</span>
-											{job.location}
-											<span class="mx-2 text-neutral-300" aria-hidden="true">|</span>
-											{job.employmentType}
-										</p>
-									</div>
-									<a
-										href={withBase(job.applyHref ?? '#')}
-										class="inline-flex shrink-0 items-center justify-center border border-[#16181b] bg-[#16181b] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#f3f2f0] transition hover:bg-[#2c3036]"
-									>
-										{job.applyLabel ?? 'Apply Now'}
-									</a>
-								</article>
-							</li>
-						))
-					}
-				</ul>
+				{
+					d.positions.length > 0 ? (
+						<ul class="mt-6 space-y-3">
+							{d.positions.map((job) => (
+								<li>
+									<article class="flex flex-col gap-4 rounded border border-neutral-200/90 bg-stone-50/80 p-6 sm:flex-row sm:items-center sm:justify-between">
+										<div>
+											<h3 class="font-display text-lg font-medium text-neutral-900">{job.title}</h3>
+											<p class="mt-1 text-xs text-neutral-600">
+												<span class="font-medium text-neutral-800">{job.department}</span>
+												<span class="mx-2 text-neutral-300" aria-hidden="true">|</span>
+												{job.location}
+												<span class="mx-2 text-neutral-300" aria-hidden="true">|</span>
+												{job.employmentType}
+											</p>
+										</div>
+										<a
+											href={withBase(job.applyHref ?? '/contact')}
+											class="inline-flex shrink-0 items-center justify-center border border-[#16181b] bg-[#16181b] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#f3f2f0] transition hover:bg-[#2c3036]"
+										>
+											{job.applyLabel ?? 'Apply Now'}
+										</a>
+									</article>
+								</li>
+							))}
+						</ul>
+					) : (
+						<p class="mt-6 rounded border border-neutral-200/90 bg-stone-50/80 p-6 text-sm leading-relaxed text-neutral-600 sm:text-base">
+							No centrally listed openings are currently published here. Hiring across Psionics,
+							Acharya University (Uzbekistan), and Tentworks Interactive is handled directly by each
+							leadership team — reach out below to start a conversation.
+						</p>
+					)
+				}
 			</section>
 
 			<section class="mt-14 rounded border border-neutral-200/90 bg-stone-50/80 p-6 text-center sm:mt-16 sm:p-8">

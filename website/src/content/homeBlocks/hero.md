@@ -2,8 +2,8 @@
 kind: hero
 title: Building Tomorrow's Leading Companies
 description: >-
-  We partner with exceptional founders and management teams to build market-defining
-  businesses across AI infrastructure, gaming technology, business services, and enterprise technology.
+  We build and back enduring enterprises alongside founders and operating teams
+  across AI infrastructure, international higher education, and interactive gaming technology.
 ctaLabel: Explore
 ctaHref: '/portfolio'
 

@@ -20,7 +20,18 @@ const marketing = defineCollection({
 			.object({
 				name: z.string(),
 				title: z.string(),
-				roles: z.array(z.string()),
+				summary: z.string().optional(),
+				detailSummary: z.string().optional(),
+				ventures: z
+					.array(
+						z.object({
+							company: z.string(),
+							role: z.string(),
+							description: z.string(),
+						}),
+					)
+					.optional(),
+				roles: z.array(z.string()).default([]),
 			})
 			.optional(),
 	}),
@@ -71,6 +82,10 @@ const homeBlocks = defineCollection({
 					logo: z.string().optional(),
 					/** Company or case-study URL (`https://…` or `/path`); whole card links when set. */
 					href: z.string().optional(),
+					role: z.string().optional(),
+					region: z.string().optional(),
+					focus: z.string().optional(),
+					highlights: z.array(z.string()).optional(),
 				}),
 			),
 		}),
@@ -118,41 +133,6 @@ const homeBlocks = defineCollection({
 					imageAlt: z.string().optional(),
 				}),
 			),
-		}),
-		z.object({
-			kind: z.literal('affiliates'),
-			title: z.string(),
-			intro: z.string().optional(),
-			affiliates: z
-				.array(
-					z.object({
-						name: z.string(),
-						/** Logo path under `public/` (e.g. `/logos/affiliate.svg`) or absolute URL. */
-						logo: z.string().optional(),
-						logoAlt: z.string().optional(),
-						/** Optional one-line description shown under the name. */
-						description: z.string().optional(),
-						/** External or internal URL; entire tile is a link when set. */
-						href: z.string().optional(),
-					}),
-				)
-				.optional(),
-			groups: z
-				.array(
-					z.object({
-						title: z.string(),
-						items: z.array(
-							z.object({
-								name: z.string(),
-								logo: z.string().optional(),
-								logoAlt: z.string().optional(),
-								description: z.string().optional(),
-								href: z.string().optional(),
-							}),
-						),
-					}),
-				)
-				.optional(),
 		}),
 		z
 			.object({
@@ -210,8 +190,11 @@ const news = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		company: z.enum(['Psionics', 'Acharya University', 'Tentworks Interactive', 'JB&C']).optional(),
 		category: z.enum(['Investment', 'Portfolio', 'ESG', 'Award', 'Partnership']),
 		publishedAt: z.coerce.date(),
+		dateLabel: z.string().optional(),
+		sourceLabel: z.string().optional(),
 		readMoreHref: z.string().optional(),
 		draft: z.boolean().optional(),
 	}),
@@ -285,9 +268,16 @@ const site = defineCollection({
 			}),
 			heroHeadline: z.string(),
 			heroSubline: z.string(),
-			/** Path under `public/` (e.g. `/images/real-assets/hero.jpg`) or absolute image URL. */
 			heroImage: z.string(),
 			heroImageAlt: z.string(),
+			heroHighlights: z
+				.array(
+					z.object({
+						label: z.string(),
+						value: z.string(),
+					}),
+				)
+				.optional(),
 			pillars: z.array(
 				z.object({
 					title: z.string(),
@@ -295,19 +285,27 @@ const site = defineCollection({
 					body: z.string(),
 					image: z.string(),
 					imageAlt: z.string(),
+					specTitle: z.string().optional(),
+					specs: z
+						.array(
+							z.object({
+								label: z.string(),
+								value: z.string(),
+							}),
+						)
+						.optional(),
 					ctaLabel: z.string().optional(),
 					ctaHref: z.string().optional(),
 				}),
 			),
-			ventures: z
+			lifecycleHeading: z.string().optional(),
+			lifecycleEyebrow: z.string().optional(),
+			lifecycle: z
 				.array(
 					z.object({
+						step: z.string(),
 						title: z.string(),
-						tagline: z.string(),
-						body: z.string(),
-						image: z.string(),
-						imageAlt: z.string(),
-						href: z.string().optional(),
+						detail: z.string(),
 					}),
 				)
 				.optional(),

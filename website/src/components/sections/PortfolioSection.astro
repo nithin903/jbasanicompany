@@ -7,6 +7,10 @@ interface Company {
 	description: string;
 	logo?: string;
 	href?: string;
+	role?: string;
+	region?: string;
+	focus?: string;
+	highlights?: string[];
 }
 
 interface Props {
@@ -37,21 +41,42 @@ const {
 const portfolioTagline = subtitle?.trim() || 'Companies we build and invest in';
 
 const hasHeroVideo = Boolean(videoMp4?.trim());
-const hasHero = Boolean(hasHeroVideo || heroBackground);
+const hasHeroImage = Boolean(!hasHeroVideo && heroBackground?.trim());
+const hasHeroMedia = Boolean(hasHeroVideo || hasHeroImage);
+const hasHero = Boolean(heroHeadline?.trim() || heroTagline?.trim() || hasHeroMedia);
 const heroVideoUrl = videoMp4?.trim() ? withBase(videoMp4.trim()) : '';
 const heroPosterUrl = videoPoster?.trim() ? withBase(videoPoster.trim()) : undefined;
-const heroBackgroundUrl = heroBackground ? withBase(heroBackground) : '';
+const heroBackgroundUrl = heroBackground?.trim() ? withBase(heroBackground.trim()) : '';
 const headline = heroHeadline ?? title;
 const tagline = heroTagline ?? intro;
 
-const cardClass =
-	'flex flex-col border border-[#e3e1dc] bg-[#fafaf8] p-5 transition-colors duration-300 hover:border-[#b7b2aa] sm:p-6';
+const headlineWords = headline.trim().split(/\s+/).filter(Boolean);
+const taglineWords = portfolioTagline.trim().split(/\s+/).filter(Boolean);
+
+function toSlug(name: string): string {
+	return name
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/(^-|-$)/g, '');
+}
+
+function displayDomain(href?: string): string {
+	if (!href) return '';
+	try {
+		return new URL(href).hostname.replace(/^www\./, '');
+	} catch {
+		return href;
+	}
+}
 ---
 
 <section id="portfolio" class="scroll-mt-20 border-b border-[#e3e1dc] bg-[#f4f3f1]">
 	{
 		hasHero ? (
-			<div class="relative min-h-[min(22rem,52vh)] overflow-hidden sm:min-h-[min(26rem,56vh)]">
+			<div
+				id="portfolio-hero"
+				class="relative flex min-h-[calc(100svh-5rem)] flex-col justify-between overflow-hidden bg-[#101D35]"
+			>
 				{
 					hasHeroVideo ? (
 						<>
@@ -70,7 +95,7 @@ const cardClass =
 								<source src={heroVideoUrl} type="video/mp4" />
 							</video>
 						</>
-					) : (
+					) : hasHeroImage ? (
 						<img
 							src={heroBackgroundUrl}
 							alt=""
@@ -80,37 +105,57 @@ const cardClass =
 							fetchpriority="high"
 							aria-hidden="true"
 						/>
+					) : null
+				}
+				{
+					hasHeroMedia ? (
+						<div
+							class="pointer-events-none absolute inset-0 bg-linear-to-r from-[#16181b]/92 via-[#16181b]/70 to-[#16181b]/25"
+							aria-hidden="true"
+						/>
+					) : (
+						<>
+							<div class="portfolio-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+							<div class="portfolio-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+						</>
 					)
 				}
-				<div
-					class="pointer-events-none absolute inset-0 bg-linear-to-r from-[#16181b]/92 via-[#16181b]/70 to-[#16181b]/25"
-					aria-hidden="true"
-				/>
-				<div class="max-w-[95%] mx-auto px-4">
-					<div data-reveal class="max-w-2xl">
-						<p class="mb-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#b7b2aa]">Portfolio</p>
-						<h1
-							class="font-display text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-[1.02] tracking-tight text-[#f3f2f0]"
-							data-reveal-child
-							style="--reveal-delay: 0ms"
-						>
-							{headline}
+
+				<div class="portfolio-hero-content relative z-10 mx-auto flex w-full max-w-[95%] flex-1 items-center px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+					<div class="max-w-3xl">
+						<div class="flex items-center gap-4">
+							<p class="portfolio-hero-kicker text-[11px] font-medium uppercase tracking-[0.28em] text-[#b7b2aa]">
+								Portfolio
+							</p>
+							<span class="portfolio-hero-rule h-px w-12 origin-left bg-[#C5A46D]/80" aria-hidden="true" />
+						</div>
+						<h1 class="mt-4 font-display text-[clamp(2.8rem,5.8vw,5rem)] font-medium leading-[1.02] tracking-tight text-[#f4f3f1]">
+							{
+								headlineWords.map((word, wordIdx) => (
+									<>
+										{wordIdx > 0 ? ' ' : null}
+										<span class="portfolio-hero-word-mask">
+											<span class="portfolio-hero-word" style={`--d: ${80 + wordIdx * 95}ms`}>
+												{word}
+											</span>
+										</span>
+									</>
+								))
+							}
 						</h1>
-						<p
-							class="mt-5 max-w-xl text-base leading-relaxed text-[#f3f2f0]/80 sm:text-lg"
-							data-reveal-child
-							style="--reveal-delay: 80ms"
-						>
+						<p class="portfolio-hero-copy mt-5 max-w-2xl text-base leading-relaxed text-[#f4f3f1]/85 sm:text-lg">
 							{tagline}
 						</p>
 					</div>
 				</div>
+
 			</div>
 		) : null
 	}
 
 	<div
-	class:list={['mx-auto max-w-[95%] px-5 sm:px-6 lg:px-8', hasHero ? 'py-12 lg:py-14' : 'py-10 lg:py-14']}
+		id="portfolio-spotlight"
+		class:list={['mx-auto max-w-[95%] scroll-mt-24 px-5 sm:px-6 lg:px-8', hasHero ? 'py-12 lg:py-16' : 'py-10 lg:py-14']}
 		data-reveal
 	>
 		{
@@ -132,66 +177,846 @@ const cardClass =
 					</p>
 				</>
 			) : (
-				<div data-reveal-child style="--reveal-delay: 0ms">
-					<h2 class="font-display text-3xl font-medium text-[#16181b] sm:text-4xl">{portfolioTagline}</h2>
+				<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+					<div>
+						<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#5c5854]">
+							Interactive Dossier
+						</p>
+						<h2 class="mt-2 font-display text-3xl font-medium text-[#16181b] sm:text-4xl">
+							{
+								taglineWords.map((word, wordIdx) => (
+									<>
+										{wordIdx > 0 ? ' ' : null}
+										<span class="portfolio-word-mask">
+											<span class="portfolio-word" style={`--d: ${wordIdx * 65}ms`}>
+												{word}
+											</span>
+										</span>
+									</>
+								))
+							}
+						</h2>
+					</div>
+					<p class="max-w-xs text-sm text-neutral-600">
+						Scroll through our holdings below.
+					</p>
 				</div>
 			)
 		}
-		<div class:list={['grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3', hasHero ? 'mt-8' : 'mt-6']}>
+
+		<nav
+			class="sticky top-20 z-30 -mx-5 mt-6 grid grid-cols-3 gap-1.5 border-y border-[#e3e1dc] bg-[#f4f3f1]/95 px-4 py-2.5 backdrop-blur-xs sm:-mx-6 sm:gap-2 sm:px-6 lg:hidden"
+			aria-label="Portfolio holdings mobile quick jump"
+		>
 			{
 				companies.map((c, i) => {
-					const logoUrl = c.logo ? withBase(c.logo) : '';
-					const logoBlock = logoUrl ? (
-						<div class="mb-3 flex h-11 items-center">
-							<img
-								src={logoUrl}
-								alt=""
-								class="max-h-10 w-auto max-w-[140px] object-contain object-left"
-								loading="lazy"
-								decoding="async"
-							/>
-						</div>
-					) : (
-						<div class="mb-3 h-9 w-9 border border-[#e3e1dc] bg-[#eceae6]" aria-hidden="true" />
-					);
-
-					const body = (
-						<>
-							{logoBlock}
-							<h3 class="font-display text-2xl font-medium text-[#16181b]">{c.name}</h3>
-							<p class="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5c5854]">{c.industry}</p>
-							<p class="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">{c.description}</p>
-							{c.href && (
-								<p class="mt-3 text-xs font-medium text-neutral-900 underline-offset-2 group-hover:underline">
-									Visit site →
-								</p>
-							)}
-						</>
-					);
-
-					const external = Boolean(c.href?.startsWith('http'));
-
-					const revealDelay = `--reveal-delay: ${95 + i * 55}ms`;
-
-					return c.href ? (
-						<a
-							href={withBase(c.href)}
-							class:list={[cardClass, 'group text-inherit no-underline outline-none ring-neutral-800 focus-visible:ring-2']}
-							data-reveal-child
-							style={revealDelay}
-							target={external ? '_blank' : undefined}
-							rel={external ? 'noopener noreferrer' : undefined}
+					const active = i === 0;
+					const shortName = c.name.split(' ')[0];
+					return (
+						<button
+							type="button"
+							data-portfolio-tab={i}
+							data-slug={toSlug(c.name)}
+							aria-current={active ? 'true' : 'false'}
+							aria-label={`${c.name}`}
+							class:list={[
+								'portfolio-pill flex min-w-0 items-center justify-center truncate border px-2 py-2 text-[11px] font-medium tracking-wide transition-colors sm:px-3 sm:text-xs',
+								active && 'is-active',
+							]}
 						>
-							{body}
-						</a>
-					) : (
-						<article class={cardClass} data-reveal-child style={revealDelay}>
-							{body}
-						</article>
+							<span class="mr-1 shrink-0 text-[10px] opacity-75">{String(i + 1).padStart(2, '0')}</span>
+							<span class="truncate">{shortName}</span>
+						</button>
 					);
 				})
 			}
+		</nav>
+
+		<div class="mt-8 grid items-start gap-6 lg:grid-cols-12 lg:gap-8" data-portfolio-tabs-root>
+			<div class="hidden flex-col gap-5 lg:sticky lg:top-28 lg:col-span-4 lg:flex">
+				<nav
+					class="grid gap-3"
+					aria-label="Portfolio companies"
+				>
+					{
+						companies.map((c, i) => {
+							const active = i === 0;
+							const logoUrl = c.logo ? withBase(c.logo) : '';
+							return (
+								<button
+									type="button"
+									id={`portfolio-tab-${i}`}
+									aria-current={active ? 'true' : 'false'}
+									data-portfolio-tab={i}
+									data-slug={toSlug(c.name)}
+									class:list={[
+										'portfolio-tab group relative flex w-full flex-col items-start overflow-hidden border p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101D35] sm:p-5',
+										active && 'is-active',
+									]}
+								>
+									<span class="portfolio-tab-bar" aria-hidden="true" />
+									<div class="flex w-full items-center justify-between gap-3">
+										<div class="flex items-center gap-2.5">
+											<span
+												class="font-display text-xs font-medium tracking-[0.22em] transition-colors"
+												data-tab-index
+											>
+												{String(i + 1).padStart(2, '0')}
+											</span>
+											{
+												logoUrl ? (
+													<span class="portfolio-tab-logo flex h-7 w-8 shrink-0 items-center justify-center rounded-xs border border-[#ddd9d2] bg-[#f4f3f1] p-1">
+														<img
+															src={logoUrl}
+															alt=""
+															class="max-h-full max-w-full object-contain"
+															loading="eager"
+															decoding="async"
+														/>
+													</span>
+												) : null
+											}
+										</div>
+										<span
+											class="text-xs transition-transform duration-300"
+											data-tab-arrow
+											aria-hidden="true"
+										>
+											&rarr;
+										</span>
+									</div>
+									<span class="mt-2.5 font-display text-xl font-medium tracking-tight sm:text-2xl">
+										{c.name}
+									</span>
+									<span
+										class="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors"
+										data-tab-industry
+									>
+										{c.industry}
+									</span>
+								</button>
+							);
+						})
+					}
+				</nav>
+			</div>
+
+			<div class="relative lg:col-span-8 lg:pb-10">
+				{
+					companies.map((c, i) => {
+						const logoUrl = c.logo ? withBase(c.logo) : '';
+						const external = Boolean(c.href?.startsWith('http'));
+						const domain = displayDomain(c.href);
+						const secondaryHref = c.name === 'Tentworks Interactive' ? '/news' : '/real-assets';
+						const secondaryLabel = c.name === 'Tentworks Interactive' ? 'Company Updates' : 'Real Assets';
+
+						return (
+							<>
+								<div
+									data-stack-anchor={i}
+									class:list={[i === 0 ? 'h-0' : 'h-8 lg:h-[38vh]']}
+									aria-hidden="true"
+								/>
+								<article
+									id={`portfolio-panel-${i}`}
+									aria-labelledby={`portfolio-tab-${i}`}
+									data-portfolio-panel={i}
+									style={`--stack-z: ${i + 1};`}
+									class="portfolio-panel portfolio-stack-card relative flex flex-col justify-between border border-[#e3e1dc] bg-white p-6 sm:p-8 lg:min-h-[28.5rem] lg:p-9"
+								>
+									<div>
+										<div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3e1dc] pb-5">
+											<div class="flex items-center gap-4">
+												{
+													logoUrl ? (
+														<div class="flex h-13 w-18 shrink-0 items-center justify-center rounded-xs border border-[#e3e1dc] bg-[#fafaf8] p-2">
+															<img
+																src={logoUrl}
+																alt={`${c.name} logo`}
+																class="max-h-full max-w-full object-contain"
+																loading="eager"
+																decoding="async"
+															/>
+														</div>
+													) : (
+														<div class="h-12 w-12 border border-[#e3e1dc] bg-[#f4f3f1]" aria-hidden="true" />
+													)
+												}
+												<div>
+													<p class="text-[11px] font-medium uppercase tracking-[0.22em] text-[#C5A46D]">
+														{String(i + 1).padStart(2, '0')} · {c.industry}
+													</p>
+													<h3 class="mt-0.5 font-display text-2xl font-medium tracking-tight text-[#16181b] sm:text-[2.25rem]">
+														{c.name}
+													</h3>
+												</div>
+											</div>
+											{
+												domain ? (
+													<span class="border border-[#e3e1dc] bg-[#fafaf8] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5c5854]">
+														{domain}
+													</span>
+												) : null
+											}
+										</div>
+
+										<p class="mt-6 max-w-2xl text-base leading-relaxed text-neutral-700">
+											{c.description}
+										</p>
+
+										{
+											c.role || c.region || c.focus ? (
+												<dl class="mt-6 grid gap-4 border-y border-[#e3e1dc] bg-[#fafaf8] p-4 sm:grid-cols-3 sm:p-5">
+													{
+														c.role ? (
+															<div>
+																<dt class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+																	Leadership
+																</dt>
+																<dd class="mt-1 text-sm font-medium text-[#16181b]">{c.role}</dd>
+															</div>
+														) : null
+													}
+													{
+														c.region ? (
+															<div>
+																<dt class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+																	Footprint
+																</dt>
+																<dd class="mt-1 text-sm font-medium text-[#16181b]">{c.region}</dd>
+															</div>
+														) : null
+													}
+													{
+														c.focus ? (
+															<div>
+																<dt class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+																	Core Focus
+																</dt>
+																<dd class="mt-1 text-sm font-medium text-[#16181b]">{c.focus}</dd>
+															</div>
+														) : null
+													}
+												</dl>
+											) : null
+										}
+										{
+											c.highlights && c.highlights.length > 0 ? (
+												<ul class="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2" role="list">
+													{c.highlights.map((item) => (
+														<li class="flex items-start gap-2.5 text-sm leading-snug text-neutral-700">
+															<span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#C5A46D]" aria-hidden="true" />
+															<span>{item}</span>
+														</li>
+													))}
+												</ul>
+											) : null
+										}
+									</div>
+
+									<div class="mt-6 flex flex-wrap items-center justify-end gap-6 border-t border-[#e3e1dc] pt-4">
+										<a
+											href={withBase(secondaryHref)}
+											class="group inline-flex items-center gap-1.5 border-b border-[#101D35]/30 pb-0.5 text-xs font-medium uppercase tracking-[0.16em] text-[#101D35] transition hover:border-[#C5A46D] hover:text-[#8a6d3b]"
+										>
+											<span>{secondaryLabel}</span>
+											<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+												&rarr;
+											</span>
+										</a>
+										{
+											c.name !== 'Tentworks Interactive' ? (
+												<a
+													href={withBase('/news')}
+													class="group inline-flex items-center gap-1.5 border-b border-[#101D35]/30 pb-0.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5c5854] transition hover:border-[#C5A46D] hover:text-[#101D35]"
+												>
+													<span>News</span>
+													<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+														&rarr;
+													</span>
+												</a>
+											) : null
+										}
+									</div>
+								</article>
+							</>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+
+	<div id="portfolio-index" class="border-t border-[#e3e1dc] bg-[#fafaf8]">
+		<div class="mx-auto max-w-[95%] px-5 py-12 sm:px-6 lg:px-8 lg:py-16" data-reveal>
+			<div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+				<div>
+					<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#5c5854]">Directory</p>
+					<h2 class="mt-2 font-display text-2xl font-medium tracking-tight text-[#16181b] sm:text-3xl">
+						All Holdings at a Glance
+					</h2>
+				</div>
+				<p class="text-xs uppercase tracking-[0.18em] text-[#8a847c]">Direct Operating Entities</p>
+			</div>
+
+			<div class="mt-7 border-t border-[#e3e1dc]">
+				{
+					companies.map((c, i) => {
+						const logoUrl = c.logo ? withBase(c.logo) : '';
+						const external = Boolean(c.href?.startsWith('http'));
+						const rowInner = (
+							<>
+								<div class="flex items-center gap-5 sm:gap-7">
+									<span class="portfolio-row-index font-display text-2xl font-medium tracking-tight text-[#b7b2aa] sm:text-3xl">
+										{String(i + 1).padStart(2, '0')}
+									</span>
+									{
+										logoUrl ? (
+											<div class="hidden h-9 w-20 shrink-0 items-center justify-center rounded-xs border border-[#e3e1dc] bg-white p-1.5 sm:flex">
+												<img
+													src={logoUrl}
+													alt=""
+													class="max-h-full max-w-full object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+													loading="lazy"
+													decoding="async"
+												/>
+											</div>
+										) : null
+									}
+									<div class="min-w-0">
+										<h3 class="portfolio-row-title font-display text-2xl font-medium tracking-tight text-[#16181b] sm:text-3xl">
+											{c.name}
+										</h3>
+										<p class="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5c5854]">
+											{c.industry}
+											{c.region ? ` · ${c.region}` : ''}
+										</p>
+									</div>
+								</div>
+								{
+									c.href ? (
+										<span class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[#101D35] transition-colors group-hover:text-[#C5A46D]">
+											<span>Visit site</span>
+											<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+												{external ? '↗' : '→'}
+											</span>
+										</span>
+									) : null
+								}
+							</>
+						);
+
+						return c.href ? (
+							<div data-reveal-child style={`--reveal-delay: ${60 + i * 75}ms`}>
+								<a
+									href={withBase(c.href)}
+									target={external ? '_blank' : undefined}
+									rel={external ? 'noopener noreferrer' : undefined}
+									class="portfolio-index-row group relative flex flex-col justify-between gap-4 border-b border-[#e3e1dc] py-5 text-inherit no-underline transition-colors duration-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101D35] sm:flex-row sm:items-center sm:px-3 sm:py-6"
+								>
+									{rowInner}
+								</a>
+							</div>
+						) : (
+							<div data-reveal-child style={`--reveal-delay: ${60 + i * 75}ms`}>
+								<div class="portfolio-index-row group relative flex flex-col justify-between gap-4 border-b border-[#e3e1dc] py-5 transition-colors duration-300 hover:bg-white sm:flex-row sm:items-center sm:px-3 sm:py-6">
+									{rowInner}
+								</div>
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+
+	<div class="border-t border-[#C5A46D]/30 bg-[#101D35]">
+		<div class="mx-auto max-w-3xl px-5 py-14 text-center sm:px-8 sm:py-16 lg:px-12 lg:py-20" data-reveal>
+			<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A46D]">JB&amp;C Holdings</p>
+			<h2 class="mt-3 font-display text-3xl font-medium tracking-tight text-[#f3f2f0] sm:text-4xl">
+				Built across physical infrastructure and enduring software.
+			</h2>
+			<p class="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
+				Explore how our infrastructure companies build and operate campuses in our Real Assets overview, or get in touch with our team directly.
+			</p>
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-7">
+				<a
+					href={withBase('/real-assets')}
+					class="group inline-flex items-center gap-1.5 border-b border-[#f3f2f0] pb-0.5 text-xs font-medium uppercase tracking-[0.18em] text-[#f3f2f0] transition hover:border-[#C5A46D] hover:text-[#C5A46D]"
+				>
+					<span>Explore Real Assets</span>
+					<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+				</a>
+				<a
+					href={withBase('/contact')}
+					class="group inline-flex items-center gap-1.5 border-b border-white/45 pb-0.5 text-xs font-medium uppercase tracking-[0.18em] text-[#e5e2dc] transition hover:border-[#C5A46D] hover:text-[#C5A46D]"
+				>
+					<span>Start a conversation</span>
+					<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+				</a>
+			</div>
 		</div>
 	</div>
 </section>
 
+<style>
+	.portfolio-hero-grid {
+		opacity: 0.08;
+		background-image:
+			linear-gradient(rgba(244, 243, 241, 0.25) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(244, 243, 241, 0.25) 1px, transparent 1px);
+		background-size: 48px 48px;
+		mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+	}
+
+	.portfolio-hero-glow {
+		background: radial-gradient(ellipse 60% 80% at 84% 40%, rgba(197, 164, 109, 0.16), transparent 70%);
+	}
+
+	.portfolio-tab {
+		border-color: #e3e1dc;
+		background-color: #fafaf8;
+		color: #16181b;
+		transition:
+			background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.portfolio-tab:not(.is-active):hover {
+		border-color: rgba(16, 29, 53, 0.4);
+		background-color: #ffffff;
+	}
+
+	.portfolio-tab.is-active {
+		border-color: #101d35;
+		background-color: #101d35;
+		color: #f4f3f1;
+		box-shadow: 0 18px 36px -18px rgba(16, 29, 53, 0.45);
+	}
+
+	.portfolio-tab [data-tab-index] {
+		color: #8a847c;
+	}
+
+	.portfolio-tab [data-tab-arrow] {
+		color: #a3a3a3;
+	}
+
+	.portfolio-tab [data-tab-industry] {
+		color: #5c5854;
+	}
+
+	.portfolio-tab:not(.is-active):hover [data-tab-index],
+	.portfolio-tab:not(.is-active):hover [data-tab-arrow] {
+		color: #101d35;
+	}
+
+	.portfolio-tab:not(.is-active):hover [data-tab-arrow] {
+		transform: translateX(0.25rem);
+	}
+
+	.portfolio-tab.is-active [data-tab-index],
+	.portfolio-tab.is-active [data-tab-arrow] {
+		color: #c5a46d;
+	}
+
+	.portfolio-tab.is-active [data-tab-industry] {
+		color: #b7b2aa;
+	}
+
+	.portfolio-tab-bar {
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 3px;
+		background: #c5a46d;
+		transform: scaleY(0);
+		transform-origin: top center;
+		transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+	}
+
+	.portfolio-tab.is-active .portfolio-tab-bar {
+		transform: scaleY(1);
+	}
+
+	.portfolio-pill {
+		border-color: #ddd9d2;
+		background-color: #ffffff;
+		color: #16181b;
+	}
+
+	.portfolio-pill.is-active {
+		border-color: #101d35;
+		background-color: #101d35;
+		color: #f4f3f1;
+	}
+
+	.portfolio-index-row::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: -1px;
+		left: 0;
+		height: 1px;
+		background: #c5a46d;
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+	}
+
+	.portfolio-index-row:hover::after,
+	.portfolio-index-row:focus-visible::after {
+		transform: scaleX(1);
+	}
+
+	.portfolio-row-index,
+	.portfolio-row-title {
+		transition:
+			transform 0.45s cubic-bezier(0.19, 1, 0.22, 1),
+			color 0.35s ease;
+	}
+
+	.portfolio-index-row:hover .portfolio-row-index,
+	.portfolio-index-row:focus-visible .portfolio-row-index {
+		color: #c5a46d;
+	}
+
+	.portfolio-index-row:hover .portfolio-row-title,
+	.portfolio-index-row:focus-visible .portfolio-row-title {
+		transform: translate3d(0.45rem, 0, 0);
+		color: #101d35;
+	}
+
+	@media (min-width: 1024px) {
+		.portfolio-stack-card {
+			position: sticky;
+			top: 7rem;
+			z-index: var(--stack-z, 1);
+			will-change: opacity;
+			box-shadow: 0 -16px 36px -14px rgba(16, 29, 53, 0.12), 0 18px 40px -24px rgba(16, 29, 53, 0.14);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.portfolio-hero-glow {
+			animation: portfolio-glow-drift 10s ease-in-out infinite alternate;
+		}
+
+		@keyframes portfolio-glow-drift {
+			from {
+				opacity: 0.7;
+				transform: translate3d(0, 0, 0) scale(1);
+			}
+			to {
+				opacity: 1;
+				transform: translate3d(-2%, 2%, 0) scale(1.06);
+			}
+		}
+
+		.portfolio-hero-kicker {
+			opacity: 0;
+			transform: translateY(0.55rem);
+			transition:
+				opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+				transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		.portfolio-hero-rule {
+			transform: scaleX(0);
+			transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+		}
+
+		.portfolio-hero-word-mask {
+			display: inline-block;
+			overflow: hidden;
+			vertical-align: bottom;
+			padding-bottom: 0.12em;
+			margin-bottom: -0.12em;
+		}
+
+		.portfolio-hero-word {
+			display: inline-block;
+			opacity: 0;
+			transform: translate3d(0, 108%, 0);
+		}
+
+		.portfolio-hero-copy {
+			opacity: 0;
+			transform: translateY(0.75rem);
+			transition:
+				opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 240ms,
+				transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+		}
+
+		#portfolio-hero.is-built .portfolio-hero-kicker,
+		#portfolio-hero.is-built .portfolio-hero-copy {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		#portfolio-hero.is-built .portfolio-hero-rule {
+			transform: scaleX(1);
+		}
+
+		#portfolio-hero.is-built .portfolio-hero-word {
+			animation: portfolio-word-rise 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+			animation-delay: var(--d, 0ms);
+		}
+
+		@keyframes portfolio-word-rise {
+			to {
+				opacity: 1;
+				transform: translate3d(0, 0, 0);
+			}
+		}
+
+		.portfolio-word-mask {
+			display: inline-block;
+			overflow: hidden;
+			vertical-align: bottom;
+			padding-bottom: 0.08em;
+		}
+
+		.portfolio-word {
+			display: inline-block;
+			opacity: 0;
+			transform: translateY(110%);
+			transition:
+				opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+				transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+			transition-delay: var(--d, 0ms);
+		}
+
+		[data-reveal].is-visible .portfolio-word {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.portfolio-panel.is-active {
+			animation: portfolio-panel-in 0.38s cubic-bezier(0.19, 1, 0.22, 1) both;
+		}
+
+		@keyframes portfolio-panel-in {
+			from {
+				opacity: 0;
+				transform: translate3d(0, 0.4rem, 0);
+			}
+			to {
+				opacity: 1;
+				transform: translate3d(0, 0, 0);
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.portfolio-hero-glow,
+		.portfolio-hero-kicker,
+		.portfolio-hero-rule,
+		.portfolio-hero-word,
+		.portfolio-hero-copy,
+		.portfolio-word,
+		.portfolio-tab-bar,
+		.portfolio-index-row::after,
+		.portfolio-row-index,
+		.portfolio-row-title {
+			opacity: 1;
+			transform: none;
+			animation: none;
+			transition: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		function playPortfolioHero() {
+			const hero = document.getElementById('portfolio-hero');
+			if (!hero) return;
+			hero.classList.remove('is-built');
+			void hero.offsetWidth;
+			requestAnimationFrame(() => {
+				hero.classList.add('is-built');
+			});
+		}
+
+		function bindPortfolioHeroScroll() {
+			const hero = document.getElementById('portfolio-hero');
+			if (!hero || hero.dataset.scrollBound === '1') return;
+			hero.dataset.scrollBound = '1';
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+			const content = hero.querySelector('.portfolio-hero-content');
+			if (!content) return;
+			let ticking = false;
+
+			const update = () => {
+				ticking = false;
+				const rect = hero.getBoundingClientRect();
+				const vh = window.innerHeight || 1;
+				const progress = Math.min(Math.max((0 - rect.top) / (vh * 0.9), 0), 1);
+				content.style.transform = `translate3d(0, ${Math.round(progress * -20)}px, 0)`;
+				content.style.opacity = String(Math.max(0.28, 1 - progress * 0.72));
+			};
+
+			const onScroll = () => {
+				if (ticking) return;
+				ticking = true;
+				requestAnimationFrame(update);
+			};
+
+			update();
+			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('resize', onScroll);
+			document.addEventListener(
+				'astro:before-swap',
+				() => {
+					window.removeEventListener('scroll', onScroll);
+					window.removeEventListener('resize', onScroll);
+				},
+				{ once: true },
+			);
+		}
+
+		function bindPortfolioScrollStack() {
+			const root = document.getElementById('portfolio');
+			if (!root || root.dataset.portfolioBound === '1') return;
+			root.dataset.portfolioBound = '1';
+
+			const navItems = Array.from(root.querySelectorAll('[data-portfolio-tab]'));
+			const anchors = Array.from(root.querySelectorAll('[data-stack-anchor]'));
+			const panels = Array.from(root.querySelectorAll('[data-portfolio-panel]'));
+			if (!navItems.length || !anchors.length || !panels.length) return;
+
+			let currentActive = -1;
+
+			const setHighlight = (nextIdx, updateHash = false) => {
+				const idx = Math.max(0, Math.min(nextIdx, anchors.length - 1));
+				if (idx === currentActive && !updateHash) return;
+				currentActive = idx;
+
+				navItems.forEach((btn) => {
+					const on = Number(btn.getAttribute('data-portfolio-tab')) === idx;
+					btn.classList.toggle('is-active', on);
+					btn.setAttribute('aria-current', on ? 'true' : 'false');
+				});
+
+				if (updateHash) {
+					const activeBtn = navItems.find((b) => Number(b.getAttribute('data-portfolio-tab')) === idx);
+					const slug = activeBtn?.getAttribute('data-slug');
+					if (slug) history.replaceState(null, '', '#' + slug);
+				}
+			};
+
+			const scrollToCard = (rawIdx) => {
+				const idx = Math.max(0, Math.min(rawIdx, anchors.length - 1));
+				const anchor = anchors[idx];
+				if (!anchor) return;
+				const isDesktop = window.innerWidth >= 1024;
+				const offsetTop = isDesktop ? 112 : 148;
+				const targetY = Math.max(0, anchor.getBoundingClientRect().bottom + window.scrollY - offsetTop + 2);
+				const reduced =
+					window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+					document.documentElement.dataset.a11yMotion === 'reduce';
+				window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+				setHighlight(idx, true);
+			};
+
+			let scrollTicking = false;
+			const syncActiveFromScroll = () => {
+				scrollTicking = false;
+				const vh = window.innerHeight || 800;
+				const isDesktop = window.innerWidth >= 1024;
+				const reduced =
+					window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+					document.documentElement.dataset.a11yMotion === 'reduce';
+
+				if (isDesktop && !reduced) {
+					const pinTop = 112;
+					const travel = Math.max(1, vh - pinTop);
+					for (let i = 0; i < panels.length; i++) {
+						const panel = panels[i];
+						if (i < panels.length - 1) {
+							const nextTop = anchors[i + 1].getBoundingClientRect().bottom;
+							const progress = Math.min(Math.max((vh - nextTop) / travel, 0), 1);
+							const eased = 1 - Math.pow(progress, 1.35);
+							panel.style.transform = '';
+							panel.style.opacity = Math.max(0.08, eased).toFixed(3);
+						} else {
+							panel.style.transform = '';
+							panel.style.opacity = '';
+						}
+					}
+				} else {
+					panels.forEach((panel) => {
+						panel.style.transform = '';
+						panel.style.opacity = '';
+					});
+				}
+
+				const triggerY = isDesktop ? vh * 0.48 : vh * 0.35;
+				let active = 0;
+				for (let i = 0; i < anchors.length; i++) {
+					const topY = anchors[i].getBoundingClientRect().bottom;
+					if (topY <= triggerY) {
+						active = i;
+					}
+				}
+				setHighlight(active, false);
+			};
+
+			const onScrollSpy = () => {
+				if (scrollTicking) return;
+				scrollTicking = true;
+				requestAnimationFrame(syncActiveFromScroll);
+			};
+
+			const initialHash = window.location.hash.replace(/^#/, '').toLowerCase();
+			if (initialHash) {
+				const matchBtn = navItems.find((b) => b.getAttribute('data-slug') === initialHash);
+				const matchIdx = matchBtn ? Number(matchBtn.getAttribute('data-portfolio-tab')) : -1;
+				if (!Number.isNaN(matchIdx) && matchIdx >= 0) {
+					requestAnimationFrame(() => scrollToCard(matchIdx));
+				} else {
+					syncActiveFromScroll();
+				}
+			} else {
+				syncActiveFromScroll();
+			}
+
+			window.addEventListener('scroll', onScrollSpy, { passive: true });
+			window.addEventListener('resize', onScrollSpy);
+			window.addEventListener('jbnc:a11y-change', onScrollSpy);
+			document.addEventListener(
+				'astro:before-swap',
+				() => {
+					window.removeEventListener('scroll', onScrollSpy);
+					window.removeEventListener('resize', onScrollSpy);
+					window.removeEventListener('jbnc:a11y-change', onScrollSpy);
+				},
+				{ once: true },
+			);
+
+			navItems.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const idx = Number(btn.getAttribute('data-portfolio-tab'));
+					if (!Number.isNaN(idx)) scrollToCard(idx);
+				});
+			});
+		}
+
+		const init = () => {
+			playPortfolioHero();
+			bindPortfolioHeroScroll();
+			bindPortfolioScrollStack();
+		};
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', init, { once: true });
+		} else {
+			init();
+		}
+		document.addEventListener('astro:page-load', init);
+	})();
+</script>

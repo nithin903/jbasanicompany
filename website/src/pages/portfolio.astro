@@ -2,7 +2,6 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PortfolioSection from '../components/sections/PortfolioSection.astro';
-import AffiliatesSection from '../components/sections/AffiliatesSection.astro';
 import { requireHomeBlock } from '../lib/homeBlocks';
 
 const home = await getEntry('marketing', 'home');
@@ -12,11 +11,6 @@ if (!home) {
 
 const portfolioEntry = await requireHomeBlock('portfolio');
 const portfolio = portfolioEntry.data;
-const affiliatesEntry = await requireHomeBlock('affiliates');
-if (affiliatesEntry.data.kind !== 'affiliates') {
-	throw new Error('Invalid affiliates block');
-}
-const affiliates = affiliatesEntry.data;
 
 const title = `${portfolio.title} — ${home.data.seo.title}`;
 ---
@@ -33,12 +27,6 @@ const title = `${portfolio.title} — ${home.data.seo.title}`;
 			heroBackground={portfolio.heroBackground}
 			heroHeadline={portfolio.heroHeadline}
 			heroTagline={portfolio.heroTagline}
-		/>
-		<AffiliatesSection
-			title={affiliates.title}
-			intro={affiliates.intro}
-			affiliates={affiliates.affiliates ?? []}
-			groups={affiliates.groups ?? []}
 		/>
 	</main>
 </BaseLayout>

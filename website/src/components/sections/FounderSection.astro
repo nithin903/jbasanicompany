@@ -4,64 +4,72 @@ import { withBase } from '../../lib/withBase';
 interface Props {
 	name: string;
 	title: string;
-	roles: string[];
+	summary?: string;
+	ctaLabel?: string;
+	ctaHref?: string;
 	image: string;
 	imageAlt: string;
 }
 
-const { name, title, roles, image, imageAlt } = Astro.props;
-const items = roles
-	.map((role) => role.trim())
-	.filter(Boolean)
-	.map((role) => {
-		const [lead, ...rest] = role.split(' — ');
-		return { lead: lead.trim(), detail: rest.join(' — ').trim() };
-	});
+const { name, title, summary, ctaLabel, ctaHref, image, imageAlt } = Astro.props;
 const imageUrl = withBase(image);
+const resolvedCtaHref = ctaHref ? withBase(ctaHref) : '';
 ---
 
 <section id="founder" class="scroll-mt-20 border-b border-[#e3e1dc] bg-[#f7f6f3]">
-	<div
-		class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-x-16 lg:px-12 lg:py-24"
-		data-reveal
-	>
-		<figure class="m-0 justify-self-center lg:justify-self-start" data-reveal-child>
-			<div class="aspect-[4/5] w-[min(100%,17.5rem)] overflow-hidden bg-[#e7e4de]">
-				<img
-					src={imageUrl}
-					alt={imageAlt}
-					class="h-full w-full object-cover object-[center_18%]"
-					loading="lazy"
-					decoding="async"
-				/>
+	<div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24" data-reveal>
+		<div class="grid items-start gap-8 sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-12">
+				<figure class="m-0 justify-self-start" data-reveal-child>
+					<div class="aspect-[5/4] w-[min(100%,13.5rem)] overflow-hidden bg-[#e7e4de]">
+						<img
+							src={imageUrl}
+							alt={imageAlt}
+							class="h-full w-full object-cover object-[center_20%]"
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
+				</figure>
+				<div class="founder-copy min-w-0">
+					<h2 class="letter-rise-title font-display text-[clamp(2rem,3.4vw,2.75rem)] font-medium leading-[1.06] tracking-tight text-[#101D35]">
+						{
+							name.split('').map((char, i) => (
+								<span class="letter-rise" style={`--d: ${i * 26}ms`}>
+									{char === ' ' ? '\u00A0' : char}
+								</span>
+							))
+						}
+					</h2>
+					<p class="founder-meta mt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#657184]">
+						{title}
+					</p>
+					{
+						summary ? (
+							<p class="founder-meta founder-meta-late mt-5 max-w-2xl text-base leading-relaxed text-neutral-800 sm:text-[1.05rem]">
+								{summary}
+							</p>
+						) : null
+					}
+				</div>
 			</div>
-		</figure>
-		<div class="founder-copy">
-			<p class="founder-meta text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a847c]">{title}</p>
-			<h2 class="letter-rise-title mt-3 font-display text-[clamp(2.6rem,4.5vw,4rem)] font-medium leading-none tracking-tight text-[#101D35]">
-				{
-					name.split('').map((char, i) => (
-						<span class="letter-rise" style={`--d: ${i * 55}ms`}>
-							{char === ' ' ? '\u00A0' : char}
-						</span>
-					))
-				}
-			</h2>
-			<ul class="founder-meta founder-meta-late mt-8 border-t border-[#ddd9d2]">
-				{
-					items.map((role) => (
-						<li class="border-b border-[#ddd9d2] py-3.5 sm:py-4">
-							<p class="text-[0.98rem] leading-snug text-[#101D35] sm:text-base">{role.lead}</p>
-							{
-								role.detail ? (
-									<p class="mt-1 text-sm leading-snug text-[#657184]">{role.detail}</p>
-								) : null
-							}
-						</li>
-					))
-				}
-			</ul>
-		</div>
+			{
+				ctaLabel && resolvedCtaHref ? (
+					<div class="mt-10 sm:mt-12" data-reveal-child style="--reveal-delay: 140ms">
+						<a
+							href={resolvedCtaHref}
+							class="group inline-flex items-center gap-3 border-b border-[#101D35]/30 pb-1.5 text-[0.95rem] font-medium text-[#101D35] transition-colors duration-300 hover:border-[#C5A46D] hover:text-[#101D35]"
+						>
+							<span>{ctaLabel}</span>
+							<span
+								class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1"
+								aria-hidden="true"
+							>
+								&rarr;
+							</span>
+						</a>
+					</div>
+				) : null
+			}
 	</div>
 </section>
 
@@ -84,7 +92,7 @@ const imageUrl = withBase(image);
 						observer.disconnect();
 					}
 				},
-				{ threshold: 0.5, rootMargin: '-18% 0px -28% 0px' },
+				{ threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
 			);
 			observer.observe(title);
 		}

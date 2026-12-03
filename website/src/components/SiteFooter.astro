@@ -43,56 +43,25 @@ const { siteName, tagline, legalName, copyrightEntity, footerContactEmail } = As
 
 
 const columns: Column[] = [
-
 	{
-
 		title: 'Solutions',
-
 		links: [
-
 			{ label: 'Overview', href: '/' },
-
 			{ label: 'Portfolio', href: '/portfolio' },
-
 			{ label: 'Real Assets', href: '/real-assets' },
-		],
-
-	},
-
-	{
-
-		title: 'Team',
-
-		links: [
-
-			{ label: 'Company overview', href: '/team' },
-
 			{ label: 'News', href: '/news' },
-
-			{ label: 'Leadership and careers', href: '/careers' },
-
-			{ label: 'Start the conversation', href: '/contact' },
-
 		],
-
 	},
-
 ];
 
-
-
 const startHereLinks: LinkItem[] = [
-
+	{ label: 'Founder', href: '/founder' },
+	{ label: 'Careers', href: '/careers' },
 	{ label: 'Contact us', href: '/contact' },
-
 	...(footerContactEmail
-
 		? [{ label: footerContactEmail, href: `mailto:${footerContactEmail}` } satisfies LinkItem]
-
 		: []),
-
 	{ label: 'Locations', href: '/#locations' },
-
 ];
 
 
@@ -110,9 +79,7 @@ const headClass = 'text-[11px] font-medium uppercase tracking-[0.2em] text-[#b7b
 	<div class="mx-auto max-w-[95%] px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
 
 		<div
-
-			class="grid grid-cols-1 items-start gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:grid-cols-[minmax(0,22rem)_repeat(3,minmax(0,1fr))] lg:gap-x-5 lg:gap-y-0 xl:gap-x-6"
-
+			class="grid grid-cols-1 items-start gap-8 border-b border-white/10 pb-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:grid-cols-[minmax(0,26rem)_repeat(2,minmax(0,1fr))] lg:gap-x-10 lg:gap-y-0 xl:gap-x-14"
 		>
 
 			<div class="flex min-w-0 flex-col items-start self-start text-left sm:col-span-2 lg:col-span-1 lg:max-w-[22rem]">

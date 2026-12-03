@@ -37,11 +37,16 @@ const locations = locationsEntry.data;
 			backgroundImageAlt={hero.backgroundImageAlt}
 		/>
 		{
-			home.data.aboutProfile && home.data.aboutProfile.roles.length > 0 ? (
+			home.data.aboutProfile &&
+			(Boolean(home.data.aboutProfile.summary?.trim()) ||
+				(home.data.aboutProfile.ventures?.length ?? 0) > 0 ||
+				home.data.aboutProfile.roles.length > 0) ? (
 				<FounderSection
 					name={home.data.aboutProfile.name}
 					title={home.data.aboutProfile.title}
-					roles={home.data.aboutProfile.roles}
+					summary={home.data.aboutProfile.summary}
+					ctaLabel="About Jayaditt Basani"
+					ctaHref="/founder"
 					image={home.data.aboutImage ?? '/images/about.png'}
 					imageAlt={home.data.aboutImageAlt ?? home.data.aboutProfile.name}
 				/>

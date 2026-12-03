@@ -9,8 +9,7 @@ initiatives:
     image: /images/sustainability/pillar-esg.jpg
     imageAlt: Wind turbines on a green landscape — clean energy infrastructure
     body: >-
-     ESG considerations are embedded across diligence, investment decision-making, and portfolio management to enhance resilience and long-term performance.
-      decisions and portfolio management.
+      ESG considerations are embedded across evaluation, development, and portfolio operations to enhance resilience and long-term performance.
   - title: Carbon Neutrality
     image: /images/sustainability/pillar-carbon.jpg
     imageAlt: Solar panels in the sun — renewable power generation
@@ -23,18 +22,20 @@ initiatives:
       We promote diverse leadership and inclusive governance structures to strengthen decision-making and long-term organizational performance.
 commitmentTitle: Our Commitment
 commitmentImage: /images/sustainability/commitment.png
-commitmentImageAlt: Fresh produce in baskets at an outdoor market — local food systems and community impact
+commitmentImageAlt: Green recycling symbol formed from living foliage with a modern city skyline beyond — circular stewardship and sustainable growth
 commitmentParagraphs:
   - >-
-   Sustainability is embedded across our investment strategy and portfolio operations.
-    We focus on improving resource efficiency, managing carbon exposure, and strengthening governance frameworks to support long-term value creation.
+    Sustainability is embedded across our capital allocation and portfolio operations. We focus on
+    energy efficiency across campuses and compute facilities, responsible resource stewardship,
+    and resilient governance frameworks.
   - >-
-    We work closely with portfolio companies to implement measurable initiatives that enhance operational performance and resilience.
+    We work alongside leadership at each operating company to translate practical efficiency and
+    stewardship standards into daily operations.
 metrics:
-  - value: 100%
-    label: Portfolio companies with ESG policies
-  - value: 30%
-    label: Reduction in carbon emissions target by 2028
-  - value: 50%+
-    label: Board diversity across portfolio
+  - value: Efficiency
+    label: Energy-conscious data centre and campus infrastructure design
+  - value: Stewardship
+    label: Responsible water, cooling, and resource management across sites
+  - value: Governance
+    label: Direct board oversight and accountable long-term operating standards
 ---

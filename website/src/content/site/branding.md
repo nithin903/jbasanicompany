@@ -6,7 +6,7 @@ footerTagline: |
   Partnership-driven private markets
   investing, with global conviction
   and a disciplined, long-term orientation.
-footerLegalName: JBadsani&Company
-copyrightEntity: JBadsani&Company
+footerLegalName: JBasani&Company
+copyrightEntity: JBasani&Company
 footerContactEmail: info@jbasani.com
 ---

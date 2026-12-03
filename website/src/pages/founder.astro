@@ -1,0 +1,111 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/withBase';
+
+const home = await getEntry('marketing', 'home');
+if (!home || !home.data.aboutProfile) {
+	throw new Error('Missing src/content/marketing/home.md with aboutProfile');
+}
+
+const profile = home.data.aboutProfile;
+const ventures = profile.ventures ?? [];
+const bio = profile.detailSummary ?? profile.summary ?? '';
+const portraitUrl = withBase(home.data.aboutImage ?? '/images/about.png');
+const portraitAlt = home.data.aboutImageAlt ?? profile.name;
+const seoTitle = `${profile.name} — JBasani&Company`;
+const seoDescription = bio || home.data.seo.description;
+---
+
+<BaseLayout title={seoTitle} description={seoDescription}>
+	<main class="bg-[#f7f6f3]">
+		<section class="border-b border-[#e3e1dc] bg-[#f7f6f3]">
+			<div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+				<div class="mb-8 border-b border-[#ddd9d2] pb-5">
+					<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#5c5854]">Founder</p>
+				</div>
+
+				<div class="grid items-start gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-14">
+					<figure class="m-0 justify-self-start" data-reveal>
+						<div class="aspect-[5/4] w-[min(100%,18rem)] overflow-hidden bg-[#e7e4de]">
+							<img
+								src={portraitUrl}
+								alt={portraitAlt}
+								class="h-full w-full object-cover object-[center_20%]"
+								loading="eager"
+								decoding="async"
+							/>
+						</div>
+					</figure>
+
+					<div class="founder-copy is-risen min-w-0">
+						<h1 class="font-display text-[clamp(2.4rem,4.4vw,3.6rem)] font-medium leading-[1.06] tracking-tight text-[#101D35]">
+							{profile.name}
+						</h1>
+						<p class="mt-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#657184]">
+							{profile.title}
+						</p>
+						{
+							bio ? (
+								<p class="mt-5 max-w-2xl text-base leading-relaxed text-neutral-800 sm:text-[1.05rem]">
+									{bio}
+								</p>
+							) : null
+						}
+
+						{
+							ventures.length > 0 ? (
+								<ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2" data-reveal>
+									{
+										ventures.map((v, idx) => (
+											<li
+												class="border-t border-[#ddd9d2] pt-5"
+												data-reveal-child
+												style={`--reveal-delay: ${idx * 70}ms`}
+											>
+												<h2 class="font-display text-[1.28rem] font-medium leading-snug text-[#101D35]">
+													{v.company}
+												</h2>
+												<p class="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#657184]">
+													{v.role}
+												</p>
+												<p class="mt-2.5 text-sm leading-relaxed text-neutral-600">{v.description}</p>
+											</li>
+										))
+									}
+								</ul>
+							) : null
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="border-b border-[#16181b] bg-[#101D35] text-[#f4f3f1]">
+			<div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-16">
+				<div class="max-w-xl">
+					<p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A46D]">JBasani &amp; Company</p>
+					<h2 class="mt-3 font-display text-2xl font-medium tracking-tight text-[#f4f3f1] sm:text-3xl">
+						Explore the operating companies and real assets behind JB&amp;C.
+					</h2>
+				</div>
+				<div class="flex flex-wrap items-center gap-6">
+					<a
+						href={withBase('/portfolio')}
+						class="group inline-flex items-center gap-2 border-b border-[#f3f2f0] pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#f3f2f0] transition hover:border-[#C5A46D] hover:text-[#C5A46D]"
+					>
+						<span>View Portfolio</span>
+						<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+					</a>
+					<a
+						href={withBase('/real-assets')}
+						class="group inline-flex items-center gap-2 border-b border-white/30 pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#b7b2aa] transition hover:border-[#C5A46D] hover:text-[#f3f2f0]"
+					>
+						<span>Real Assets</span>
+						<span class="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

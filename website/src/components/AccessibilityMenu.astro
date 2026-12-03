@@ -1,0 +1,375 @@
+---
+---
+
+<div class="relative flex items-center" id="a11y-menu-root">
+	<button
+		type="button"
+		id="a11y-toggle"
+		class="inline-flex min-h-10 items-center gap-1 rounded border border-[#101D35]/20 bg-[#fafaf8]/80 px-2.5 py-1.5 text-[#101D35] transition-colors hover:border-[#C5A46D] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101D35]"
+		aria-label="Accessibility adjustments"
+		aria-expanded="false"
+		aria-controls="a11y-panel"
+		aria-haspopup="dialog"
+		title="Accessibility Adjustments"
+	>
+		<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+			<circle cx="12" cy="4.5" r="1.75" fill="currentColor" stroke="none"></circle>
+			<path stroke-linecap="round" stroke-linejoin="round" d="M5.5 8.5h13M12 8.5v5.2m0 0-3.2 6.3m3.2-6.3 3.2 6.3"></path>
+		</svg>
+		<svg class="h-3 w-3 opacity-75" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5 6 7.5 9 4.5"></path>
+		</svg>
+	</button>
+
+	<div
+		id="a11y-panel"
+		class="fixed right-4 top-[5.25rem] z-50 hidden w-[min(22.5rem,calc(100vw-2rem))] border border-[#101D35]/15 bg-white p-5 text-[#16181b] shadow-[0_24px_60px_-20px_rgba(16,29,53,0.28)] sm:right-6 lg:right-10"
+		role="dialog"
+		aria-label="Accessibility Adjustments"
+	>
+		<div class="flex items-start justify-between gap-3 border-b border-[#e3e1dc] pb-3.5">
+			<div>
+				<p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#101D35]">
+					Accessibility Adjustments
+				</p>
+				<p class="mt-1 text-xs text-neutral-600">
+					Choose the right accessibility profile for you
+				</p>
+			</div>
+			<div class="flex shrink-0 items-center gap-2">
+				<button
+					type="button"
+					id="a11y-reset"
+					class="border border-[#e3e1dc] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-700 transition hover:border-[#101D35] hover:text-[#101D35]"
+				>
+					Reset
+				</button>
+				<button
+					type="button"
+					id="a11y-close"
+					class="inline-flex h-7 w-7 items-center justify-center border border-transparent text-neutral-500 transition hover:border-[#e3e1dc] hover:text-[#101D35]"
+					aria-label="Close accessibility menu"
+				>
+					<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+						<path stroke-linecap="round" d="M4 4l8 8M12 4l-8 8"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<div class="mt-4 space-y-4">
+			<div>
+				<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+					Color &amp; Contrast
+				</p>
+				<div class="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Color and contrast mode">
+					<button
+						type="button"
+						data-a11y-theme-btn="default"
+						aria-pressed="true"
+						class="a11y-opt-btn is-active border px-2 py-2 text-xs font-medium transition-colors"
+					>
+						Default
+					</button>
+					<button
+						type="button"
+						data-a11y-theme-btn="dark"
+						aria-pressed="false"
+						class="a11y-opt-btn border px-2 py-2 text-xs font-medium transition-colors"
+					>
+						Dark Mode
+					</button>
+					<button
+						type="button"
+						data-a11y-theme-btn="contrast"
+						aria-pressed="false"
+						class="a11y-opt-btn border px-2 py-2 text-xs font-medium transition-colors"
+					>
+						Contrast
+					</button>
+				</div>
+			</div>
+
+			<div class="border-t border-[#e3e1dc] pt-4">
+				<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+					Text Size
+				</p>
+				<div class="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Text size">
+					<button
+						type="button"
+						data-a11y-size-btn="sm"
+						aria-pressed="false"
+						aria-label="Smaller text"
+						class="a11y-opt-btn border px-2 py-2 text-sm font-medium transition-colors"
+					>
+						-A
+					</button>
+					<button
+						type="button"
+						data-a11y-size-btn="md"
+						aria-pressed="true"
+						aria-label="Default text size"
+						class="a11y-opt-btn is-active border px-2 py-2 text-sm font-medium transition-colors"
+					>
+						A
+					</button>
+					<button
+						type="button"
+						data-a11y-size-btn="lg"
+						aria-pressed="false"
+						aria-label="Larger text"
+						class="a11y-opt-btn border px-2 py-2 text-sm font-medium transition-colors"
+					>
+						+A
+					</button>
+				</div>
+			</div>
+
+			<div class="border-t border-[#e3e1dc] pt-4">
+				<p class="text-[10px] font-medium uppercase tracking-[0.2em] text-[#5c5854]">
+					Reading &amp; Motion
+				</p>
+				<div class="mt-2 grid grid-cols-1 gap-2">
+					<button
+						type="button"
+						id="a11y-readable-font"
+						aria-pressed="false"
+						class="a11y-toggle-row flex items-center justify-between border px-3 py-2 text-left text-xs font-medium transition-colors"
+					>
+						<span>Readable Sans Font</span>
+						<span class="a11y-pill" data-a11y-state-label>Off</span>
+					</button>
+					<button
+						type="button"
+						id="a11y-highlight-links"
+						aria-pressed="false"
+						class="a11y-toggle-row flex items-center justify-between border px-3 py-2 text-left text-xs font-medium transition-colors"
+					>
+						<span>Highlight Links &amp; Focus</span>
+						<span class="a11y-pill" data-a11y-state-label>Off</span>
+					</button>
+					<button
+						type="button"
+						id="a11y-reduce-motion"
+						aria-pressed="false"
+						class="a11y-toggle-row flex items-center justify-between border px-3 py-2 text-left text-xs font-medium transition-colors"
+					>
+						<span>Reduce Motion</span>
+						<span class="a11y-pill" data-a11y-state-label>Off</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.a11y-opt-btn,
+	.a11y-toggle-row {
+		border-color: #e3e1dc;
+		background-color: #fafaf8;
+		color: #16181b;
+	}
+
+	.a11y-opt-btn:not(.is-active):hover,
+	.a11y-toggle-row:not(.is-active):hover {
+		border-color: rgba(16, 29, 53, 0.45);
+		background-color: #ffffff;
+	}
+
+	.a11y-opt-btn.is-active,
+	.a11y-toggle-row.is-active {
+		border-color: #101d35;
+		background-color: #101d35;
+		color: #f4f3f1;
+	}
+
+	.a11y-pill {
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		opacity: 0.72;
+	}
+
+	.a11y-toggle-row.is-active .a11y-pill {
+		color: #c5a46d;
+		opacity: 1;
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const STORAGE_KEY = 'jbnc_a11y_v1';
+		const defaults = {
+			theme: 'default',
+			size: 'md',
+			font: 'default',
+			links: 'off',
+			motion: 'default',
+		};
+
+		function readState() {
+			try {
+				const raw = localStorage.getItem(STORAGE_KEY);
+				if (!raw) return { ...defaults };
+				return { ...defaults, ...JSON.parse(raw) };
+			} catch {
+				return { ...defaults };
+			}
+		}
+
+		function writeState(state) {
+			try {
+				localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+			} catch {
+				// Ignore storage failures in restricted contexts.
+			}
+		}
+
+		function applyState(state) {
+			const html = document.documentElement;
+			if (state.theme && state.theme !== 'default') html.dataset.a11yTheme = state.theme;
+			else delete html.dataset.a11yTheme;
+
+			if (state.size && state.size !== 'md') html.dataset.a11ySize = state.size;
+			else delete html.dataset.a11ySize;
+
+			if (state.font === 'readable') html.dataset.a11yFont = 'readable';
+			else delete html.dataset.a11yFont;
+
+			if (state.links === 'on') html.dataset.a11yLinks = 'on';
+			else delete html.dataset.a11yLinks;
+
+			if (state.motion === 'reduce') html.dataset.a11yMotion = 'reduce';
+			else delete html.dataset.a11yMotion;
+
+			window.dispatchEvent(new CustomEvent('jbnc:a11y-change', { detail: state }));
+		}
+
+		function syncUI(state) {
+			document.querySelectorAll('[data-a11y-theme-btn]').forEach((btn) => {
+				const on = btn.getAttribute('data-a11y-theme-btn') === state.theme;
+				btn.classList.toggle('is-active', on);
+				btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+
+			document.querySelectorAll('[data-a11y-size-btn]').forEach((btn) => {
+				const on = btn.getAttribute('data-a11y-size-btn') === state.size;
+				btn.classList.toggle('is-active', on);
+				btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+
+			const fontBtn = document.getElementById('a11y-readable-font');
+			const linksBtn = document.getElementById('a11y-highlight-links');
+			const motionBtn = document.getElementById('a11y-reduce-motion');
+
+			const pairs = [
+				[fontBtn, state.font === 'readable'],
+				[linksBtn, state.links === 'on'],
+				[motionBtn, state.motion === 'reduce'],
+			];
+
+			pairs.forEach(([btn, on]) => {
+				if (!btn) return;
+				btn.classList.toggle('is-active', on);
+				btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+				const label = btn.querySelector('[data-a11y-state-label]');
+				if (label) label.textContent = on ? 'On' : 'Off';
+			});
+		}
+
+		function bindA11yMenu() {
+			const root = document.getElementById('a11y-menu-root');
+			const toggle = document.getElementById('a11y-toggle');
+			const panel = document.getElementById('a11y-panel');
+			const closeBtn = document.getElementById('a11y-close');
+			const resetBtn = document.getElementById('a11y-reset');
+			if (!root || !toggle || !panel || root.dataset.a11yBound === '1') {
+				const current = readState();
+				applyState(current);
+				syncUI(current);
+				return;
+			}
+			root.dataset.a11yBound = '1';
+
+			let state = readState();
+			applyState(state);
+			syncUI(state);
+
+			const setOpen = (open) => {
+				panel.classList.toggle('hidden', !open);
+				toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			};
+
+			const update = (patch) => {
+				state = { ...state, ...patch };
+				writeState(state);
+				applyState(state);
+				syncUI(state);
+			};
+
+			toggle.addEventListener('click', (e) => {
+				e.stopPropagation();
+				setOpen(panel.classList.contains('hidden'));
+			});
+
+			closeBtn?.addEventListener('click', () => {
+				setOpen(false);
+				toggle.focus();
+			});
+
+			resetBtn?.addEventListener('click', () => {
+				state = { ...defaults };
+				writeState(state);
+				applyState(state);
+				syncUI(state);
+			});
+
+			root.querySelectorAll('[data-a11y-theme-btn]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const val = btn.getAttribute('data-a11y-theme-btn') || 'default';
+					update({ theme: val });
+				});
+			});
+
+			root.querySelectorAll('[data-a11y-size-btn]').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const val = btn.getAttribute('data-a11y-size-btn') || 'md';
+					update({ size: val });
+				});
+			});
+
+			document.getElementById('a11y-readable-font')?.addEventListener('click', () => {
+				update({ font: state.font === 'readable' ? 'default' : 'readable' });
+			});
+
+			document.getElementById('a11y-highlight-links')?.addEventListener('click', () => {
+				update({ links: state.links === 'on' ? 'off' : 'on' });
+			});
+
+			document.getElementById('a11y-reduce-motion')?.addEventListener('click', () => {
+				update({ motion: state.motion === 'reduce' ? 'default' : 'reduce' });
+			});
+
+			document.addEventListener('click', (e) => {
+				if (panel.classList.contains('hidden')) return;
+				if (!root.contains(e.target)) setOpen(false);
+			});
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+					setOpen(false);
+					toggle.focus();
+				}
+			});
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', bindA11yMenu, { once: true });
+		} else {
+			bindA11yMenu();
+		}
+		document.addEventListener('astro:page-load', bindA11yMenu);
+	})();
+</script>

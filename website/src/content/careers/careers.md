@@ -1,55 +1,31 @@
 ---
 seo:
   title: Careers — JBasani&Company
-  description: Join JBasani&Company. Investment, operations, and ESG opportunities.
+  description: Explore careers and operating opportunities across JBasani&Company and its portfolio companies.
 headline: Careers
-subhead: Build a career at the intersection of investing, operations, and long-term company building.
+subhead: Build alongside leadership teams in AI infrastructure, international higher education, and interactive technology.
 whyTitle: Why Join Us
 whyBody: >-
-  We work in small teams with high ownership, meaningful exposure across the investment lifecycle, and a
-  culture that rewards judgment, curiosity, and respect for founders.
+  We work in focused teams with high ownership across engineering, campus development, software, and
+  operations — built around long-term execution rather than short-term cycles.
 benefits:
-  - Competitive compensation and incentive alignment
-  - Comprehensive health and wellness benefits
-  - Professional development and mentorship
-  - Inclusive, high-trust team culture
-  - Flexible work arrangements where role-appropriate
-  - Retirement savings and long-term wealth building
+  - Competitive compensation and long-term alignment
+  - Health and wellness support aligned with regional norms
+  - Direct collaboration with founders and technical leads
+  - High-trust, multidisciplinary operating culture
+  - Cross-border exposure across India, Uzbekistan, Singapore, and the United States
+  - Clear ownership and measurable real-world impact
 testimonialPhotoAlt: Team members in discussion
 testimonialQuote: >-
-  “The firm invests in people as much as it invests in companies — you’re expected to contribute from day
-  one, and you get real support to grow.”
-testimonialAttribution: Team member, Investments
+  “We build operating businesses for the long term — backed by teams that value direct execution,
+  intellectual honesty, and sustained ownership.”
+testimonialAttribution: Operating Principle, JBasani&Company
 positionsSectionTitle: Open Positions
-positions:
-  - title: Investment Associate
-    department: Investments
-    location: New York, NY
-    employmentType: Full-time
-    applyHref: '#'
-    applyLabel: Apply Now
-  - title: Senior Analyst — Technology & AI Infrastructure
-    department: Investments
-    location: New York, NY
-    employmentType: Full-time
-    applyHref: '#'
-    applyLabel: Apply Now
-  - title: Portfolio Operations Manager
-    department: Portfolio Operations
-    location: Hybrid — US
-    employmentType: Full-time
-    applyHref: '#'
-    applyLabel: Apply Now
-  - title: ESG & Sustainability Lead
-    department: ESG
-    location: New York, NY
-    employmentType: Full-time
-    applyHref: '#'
-    applyLabel: Apply Now
-generalTitle: General application
+positions: []
+generalTitle: General Inquiries
 generalBody: >-
-  Don't see a perfect fit? Share your background and interests — we review general applications on a rolling
-  basis.
-generalButtonLabel: Submit application
-generalButtonHref: '#'
+  Roles across JBasani&Company, Psionics, Acharya University (Uzbekistan), and Tentworks Interactive are
+  reviewed directly by our leadership teams. Share your background to start a conversation.
+generalButtonLabel: Contact our team
+generalButtonHref: '/contact'
 ---
